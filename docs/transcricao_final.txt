@@ -1,0 +1,52 @@
+TRANSCRIÇÃO — WhatsApp Ptt 2026-11-16 10:43:43 (7min56s, português)
+
+Gerada por reconhecimento automático (Whisper small + medium, comparados trecho a trecho).
+Sem identificação de quem fala: parece uma pessoa explicando um trabalho com interrupções
+de outras vozes. [?] = palavra incerta. [baixa confiança] = trecho com áudio difícil, onde
+os dois modelos divergiram ou produziram texto sem sentido claro; confira ouvindo o áudio.
+
+[00:00] Eu conheço esse quesito aqui, eu já rodei especificamente. Mas aqui é o número de cidades e aqui de onde eles pegaram as coordenadas, né, para ser uma coisa mais real. Então, se vocês só pedirem para o coder gerar o código, ele muito provavelmente vai fazer o que é feito no meu código, que as cidades são geradas aleatoriamente. Não façam isso, porque senão vocês vão ter dois mapas completamente diferentes.
+
+[00:27] Exatamente, vocês têm que pegar as mesmas instâncias. Que são essas aqui. E aí, se vocês acharem que vai ficar muito pesado em todas essas, vocês podem escolher tipo a menor, aí uma do meio e a maior, três.
+
+[00:44] [baixa confiança] Aquele site, que eu sei, é o nível que recomendou para o meu trabalho, que é para pegar as bases em uma cidade [?], uma métrica do que é o excelente. — O TSPLib? — Isso. — Ele está bem aqui também? — Sim, ele provavelmente tem todas essas aqui e tem uma biblioteca do TSPLib, do Python, que aí a gente já importa isso. Dá uma olhada na documentação. — No Colab, eu acho difícil.
+
+[01:10] [baixa confiança] Então, você se adata a cidade que ele chegou?
+
+[01:27] Tem! Isso daqui são estas 150 cidades específicas, entendeu?
+
+[01:42] [baixa confiança] ...o local e as pessoas. Mas são 100% de cidade difícil. Quando eu digo assim, "eu estou usando a instância CH150 do [nome ininteligível]", é essa base de 150 cidades que todo mundo usa, são essas mesmas 150, entendeu? É tipo a benchmark.
+
+[01:59] Esse aqui é o que eles estão propondo, certo? E esse aqui é um outro. Então assim, de novo, se ficar puxado, se ficar pesado, vocês podem tentar implementar só esse.
+
+[02:21] É, porque esse aqui é a contribuição do artigo. Isso aqui ele pegou pra poder comparar e mostrar que o dele melhora. Como é que vai ficar essa tabela de vocês? Vocês vão pegar umas três daqui, certo? Pra poder escolher. De repente vocês podem pegar, por exemplo, [?] uma que ele melhora muito, essa daqui, por exemplo. Essa daqui ele melhora bastante. E uma que ele melhora pouco.
+
+[02:45] Para vocês poderem ver, por exemplo. E aí como é que vai ficar a tabela de vocês? Essa parte aqui vocês vão copiar do artigo. Aí vocês vão acrescentar a coluna de vocês. É o "greedy Lévy" [?] dele ou o "greedy Lévy" de vocês? — A gente faz a execução deles também, né? — Sim,
+
+[03:04] porque vocês têm que comparar com o que ele conseguiu, já que vocês estão replicando. Então, de vocês entra mais um bloco aqui antes do "improvement". Entra mais um bloco aqui, "Max-Min" [?], que você pode só puxar os dados. Esse aqui você pode só puxar os dados daqui e aí o input de vocês.
+
+[03:26] [baixa confiança] Ele está fazendo por mais uma vez cinco colônias com frutas [?]. Fizeram 20 "trials" [?] de cada um.
+
+[03:46] [baixa confiança] Qual é o qual? ... Mas é da "Spring and Nature" [provavelmente Springer Nature]. Aí é bom. Prova que o nature é aquilo [?].
+
+[04:00] Aí acho que concluímos. — Depois você entra lá naquele que eu mostrei. Olha só, aqui ele já selecionou algumas para aprofundar, né?
+
+[04:20] Então, já fica a dica. Peguem dessa lista aqui, selecionada de vocês, porque algumas que estão lá não têm aqui. E aí vocês pegam aquela que tem o curso completo já [?]. E aí, olha, o que é "best solution" [?]? É a melhor solução que já foi encontrada até agora. E aí vocês podem, vocês têm como comparar, por exemplo, quando ele bota em negrito, porque ele achou a melhor solução.
+
+[04:47] Então tu vês que esse cara aqui ele achou em metade das vezes esse aqui... Agora vê o deles. O deles achou melhor em todos, dizem.
+
+[05:04] Não, e não só isso, mas observem que o melhor e o pior é exatamente o mesmo. Então ele sempre, nas 20 rodadas, ele achou o ótimo [?]. Aqui não. Aqui não, mas pelo menos [?]...
+
+[05:28] [baixa confiança] Então pronto, então como lá tem um monte, selecionem daqui. Vamos que se for mentira, já tem boa chance de a gente ganhar uma. ... Pegar um [?] aí.
+
+[05:43] [baixa confiança] ...a gente não pode afirmar. Só pode dizer que alguma coisa... Eles são diferentes.
+
+[06:00] [baixa confiança] Ele colocou a comparação gráfica só na [?] dele, não fez o gráfico. Eu tenho feito porque ele comparou o "Max-Min" [?] com o [?]. E aí ele fez a comparação gráfica. Mas os outros, esse aqui ele não fez o gráfico, esse aqui ele não fez.
+
+[06:26] Esse aqui eu já implementei antes, foi um dos artigos que eu tentei. Tentei replicar, implementar esse algoritmo. Ele é bem interessante. Mas, como eu falei, vocês não precisam implementar todos os que ele compara. Vocês vão implementar um deles [?], certo? E aí vocês vão acrescentar o de vocês, desses resultados aqui. Então você tem que gravar o "average" [?], o "worst", o "best" do cara.
+
+[07:02] Eu estou vendo vocês pra poder comparar com o "best ever" [?]. Esse é impossível. Esse tá bem bom. Provavelmente. Ah, tá aqui o nome da revista. Esse é o nome da revista. Procurei esse aqui lá no... [baixa confiança: "Amazon"/"Lase"] pra ver se é... se é aqui.
+
+[07:28] Esse aqui é um artigo que... ele é de 2020, tem 6 anos. Mas ele ainda é muito relevante pelos [operadores?] que ele está usando. Então, tá ligado. Não, não é assim. Ele está muito bem. Ele está sólido. A única... eu, se fosse o orientador desse artigo, perguntaria logo. Muitos colocaram "figou" [?].
+
+[07:51] [baixa confiança] Para esse [?], o que colocaram para os outros? Não fizeram, né? Não é que é mentira.

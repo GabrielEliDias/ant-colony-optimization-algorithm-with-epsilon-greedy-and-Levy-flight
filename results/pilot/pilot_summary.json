@@ -1,0 +1,82 @@
+{
+  "per_trial": [
+    {
+      "instance": "eil51",
+      "trial": 1,
+      "iters": 200,
+      "best_len": 426,
+      "best_iter": 2,
+      "min_iter_best": 426,
+      "invalid_tours": 0,
+      "s_per_iter": 0.007027889447236181,
+      "restarts": 0
+    },
+    {
+      "instance": "eil51",
+      "trial": 2,
+      "iters": 200,
+      "best_len": 426,
+      "best_iter": 1,
+      "min_iter_best": 426,
+      "invalid_tours": 0,
+      "s_per_iter": 0.00588053768844221,
+      "restarts": 0
+    },
+    {
+      "instance": "eil51",
+      "trial": 3,
+      "iters": 200,
+      "best_len": 426,
+      "best_iter": 1,
+      "min_iter_best": 426,
+      "invalid_tours": 0,
+      "s_per_iter": 0.006004356783919598,
+      "restarts": 0
+    },
+    {
+      "instance": "ch150",
+      "trial": 1,
+      "iters": 20,
+      "best_len": 6528,
+      "best_iter": 4,
+      "min_iter_best": 6528,
+      "invalid_tours": 0,
+      "s_per_iter": 0.03805000000000001,
+      "restarts": 0
+    },
+    {
+      "instance": "eil101",
+      "trial": 1,
+      "iters": 20,
+      "best_len": 629,
+      "best_iter": 14,
+      "min_iter_best": 629,
+      "invalid_tours": 0,
+      "s_per_iter": 0.02284042105263158,
+      "restarts": 0
+    }
+  ],
+  "s_per_iter": {
+    "ch150": 0.03805000000000001,
+    "eil101": 0.02284042105263158,
+    "eil51": 0.006304261306532663
+  },
+  "projection_hours": {
+    "per_instance_sequential": {
+      "eil51": 0.07004734785036291,
+      "eil101": 0.2537824561403509,
+      "ch150": 0.42277777777777786
+    },
+    "sequential": 0.7466075817684916,
+    "parallel_4_ideal": 0.1866518954421229
+  },
+  "budget_h": 4.0,
+  "within_budget": true,
+  "numba_speedup_eil51": 299.8173827346119,
+  "python_s_per_iter_eil51": 1.890127124999708,
+  "acceptance": {
+    "all_tours_valid": true,
+    "eil51_min_len": 426,
+    "eil51_not_below_426": true
+  }
+}
