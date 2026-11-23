@@ -5,3 +5,4 @@ __pycache__/
 *.nbc
 *.csv.tmp
 .pytest_cache/
+.gitattributes
