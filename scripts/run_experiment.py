@@ -1,6 +1,6 @@
 """Roda o protocolo e grava 1 CSV por (instância, config, trial).
 
-    python scripts/run_experiment.py                       # protocolo completo (3 inst × 2 configs × 20 trials × 1000 it)
+    python scripts/run_experiment.py                       # protocolo completo (3 inst × 3 configs × 20 trials × 1000 it)
     python scripts/run_experiment.py --instances eil51 --configs mmas --trials 3 --iters 200
 
 Retomável: um CSV que já existe é pulado. A escrita é atômica (arquivo .tmp + os.replace),
@@ -35,7 +35,7 @@ from src.tsp import load_instance  # noqa: E402
 
 MAX_WORKERS = 4  # regra 3: notebook fino esquenta
 DEFAULT_INSTANCES = ["eil51", "eil101", "ch150"]
-DEFAULT_CONFIGS = ["mmas", "greedy_levy"]
+DEFAULT_CONFIGS = ["mmas", "greedy_levy", "greedy_only"]  # greedy_only: D3
 BASE_SEED = 20210331  # data de publicação do artigo; qualquer valor fixo serve
 
 

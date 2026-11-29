@@ -25,7 +25,8 @@ def levy_adjust(p_now, p_levy, A, p_threshold):
 
     Retorna
     -------
-    float : `P_new`, que deve ficar em [0, 1).
+    float : `P_new`, sempre < 1. Pode sair negativo (opção D1-a); nesse caso a roleta de
+    `_select_next` escolhe o 1º candidato, como no código dos autores.
 
     O que o artigo diz (p. 4–5) — e onde se contradiz
     -------------------------------------------------
@@ -37,19 +38,20 @@ def levy_adjust(p_now, p_levy, A, p_threshold):
             if P_levy ≥ P_thr:  P_new = 1 − A · (1 − P_levy)/(1 − P_thr) · P_now
             else:               P_new = P_now
 
-    Decisões que a equipe precisa tomar (docs/lacunas.md):
-      * L01 — `(1 − P_now)` (Eq. 6) ou `P_now` (Alg. 1 l. 9)? Com sorteio novo de P_now, as duas
-        têm a mesma distribuição; com `reuse_pnow=True` (L04), não.
-      * L02 — condição da Eq. 4 (S_new ≥ 1) ou da Eq. 6 (P_levy ≥ P_thr)? Com A = 0,4 e P_thr = 0
-        as duas sempre valem.
-      * L05 — com P_thr = 0, a fórmula deixa o Lévy sempre ligado, embora a p. 6 diga que P_thr = 0
-        o desliga.
-      * L06 — A = 0 dá P_new = 1, não "desligado". No código, "Lévy off" é a flag `Config.levy`.
+    Decisões da equipe (2026-11-28, docs/decisao_levy.md, seção 4)
+    --------------------------------------------------------------
+      * D1 (L25): opção (a), a do código dos autores (`ants.c:656`). O A divide:
+            k = (1/A) · (1 − p_levy)/(1 − p_threshold)      sem limite em k
+            P_new = 1 − k · (1 − p_now)
+      * L01: usa `(1 − p_now)`, como a Eq. 6 e o código. A forma do Alg. 1 l. 9 fica descartada.
+      * D2 (L02): condição estrita `p_levy > p_threshold`, como no código. Se não vale, devolve
+        `p_now` sem alteração.
+      * L05: com P_thr = 0 o Lévy fica sempre ligado. L06: quem desliga é a flag `Config.levy`.
 
-    Testes que a implementação deve passar (tests/test_levy.py, a escrever pela equipe):
-      * resultado em [0, 1) para p_now, p_levy em (0, 1), A = 0,4, P_thr = 0;
-      * P_new ≥ P_now (o Lévy só empurra para a cauda) — vale para a Eq. 6 com S_new ≥ 1;
-      * P_levy < P_thr ⇒ P_new == P_now.
+    Testes que a implementação deve passar (tests/test_levy.py, a escrever pela equipe), com
+    A = 0,4 e P_thr = 0 (valores da seção 3 de docs/decisao_levy.md):
+      * (p_now, p_levy) = (0,6; 0,5) → 0,5;  (0,6; 0,9) → 0,9;  (0,6; 0,1) → 0,1;  (0,2; 0,1) → −0,8;
+      * com P_thr = 0,3 e p_levy = 0,2, devolve p_now sem alteração.
 
     Restrição técnica: o corpo precisa ser aceito pelo Numba em modo nopython (só aritmética e
     `if`; nada de listas, dicts, prints formatados ou chamadas a bibliotecas).

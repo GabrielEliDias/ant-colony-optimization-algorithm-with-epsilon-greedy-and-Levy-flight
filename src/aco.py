@@ -2,8 +2,7 @@
 
 Max-Min = mesmo código com ε = 0 e Lévy desligado (artigo, p. 6).
 Escolhas que o artigo não define estão em docs/lacunas.md; o ID aparece nos comentários.
-Valores marcados "ACOTSP" vêm da memória do modelo sobre o código-base citado na p. 5
-e ainda não foram conferidos na fonte (lacunas.md, bloco E).
+Valores marcados "ACOTSP" foram conferidos no código dos autores (lacunas.md, bloco H).
 """
 from __future__ import annotations
 
@@ -14,7 +13,7 @@ import numpy as np
 
 from . import levy
 from ._jit import USE_NUMBA, njit
-from .localsearch import local_search_all
+from .localsearch import local_search, local_search_all
 from .tsp import Instance, is_valid_tour, nearest_neighbors, tour_length
 
 
@@ -42,7 +41,7 @@ class Config:
 CONFIGS = {
     "mmas": Config("mmas", epsilon=0.0, levy=False),
     "greedy_levy": Config("greedy_levy", epsilon=0.9, levy=True),
-    # Ablação opcional (L05): ε-greedy sem Lévy.
+    # Ablação (L05, D3): ε-greedy sem Lévy.
     "greedy_only": Config("greedy_only", epsilon=0.9, levy=False),
 }
 
@@ -252,8 +251,10 @@ def run_trial(inst: Instance, cfg: Config, iterations: int, seed: int,
     use_3opt = cfg.local_search == "3opt"
     bks = inst.best_known
 
-    # L10: τ0 = τmax = 1/(ρ · L_nn); L09: τmin = τmax / (2n)
-    L_nn = tour_length(_nearest_neighbor_tour(D, int(rng.integers(0, n))), D)
+    # L10/L27: τ0 = τmax = 1/(ρ · L_nn), tour NN + 2-opt (código dos autores); L09: τmin = τmax / (2n)
+    nn_tour = _nearest_neighbor_tour(D, int(rng.integers(0, n)))
+    local_search(nn_tour, D, NN_ls, NN_ls.shape[1], False)
+    L_nn = tour_length(nn_tour, D)
     trail_max = 1.0 / (cfg.rho * L_nn)
     trail_min = trail_max / (2.0 * n)
     tau = np.full((n, n), trail_max)
@@ -292,14 +293,14 @@ def run_trial(inst: Instance, cfg: Config, iterations: int, seed: int,
         if bks is not None and iter_to_bks is None and bs_len <= bks:
             iter_to_bks = it
 
-        # Atualização MMAS: evaporação, depósito (L11), limites (L09)
+        # Atualização MMAS: evaporação, depósito (L11; 2/L como no código dos autores, L26), limites (L09)
         tau *= (1.0 - cfg.rho)
         if it % u_gb:
-            _deposit(tau, tours[ib], 1.0 / ib_len)
+            _deposit(tau, tours[ib], 2.0 / ib_len)
         elif u_gb == 1 and it - rb_iter > 50:
-            _deposit(tau, bs_tour, 1.0 / bs_len)
+            _deposit(tau, bs_tour, 2.0 / bs_len)
         else:
-            _deposit(tau, rb_tour, 1.0 / rb_len)
+            _deposit(tau, rb_tour, 2.0 / rb_len)
         np.clip(tau, trail_min, trail_max, out=tau)
         u_gb = _u_gb(it - restart_iter)
 
