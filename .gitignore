@@ -5,4 +5,5 @@ __pycache__/
 *.nbc
 *.csv.tmp
 .pytest_cache/
+.ipynb_checkpoints/
 .gitattributes

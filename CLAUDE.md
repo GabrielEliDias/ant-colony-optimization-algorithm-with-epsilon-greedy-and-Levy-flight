@@ -4,17 +4,58 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## O que é este projeto
 
-Trabalho acadêmico (disciplina de Metaheurísticas) que **replica** o experimento de Liu, Cao & Li (2021),
-*Improving ant colony optimization algorithm with epsilon greedy and Levy flight* (Complex & Intelligent
-Systems 7:1711–1722, `docs/s40747-020-00138-3.pdf`). O enunciado está em `docs/Lauda Metaheurísticas 2026_2.pdf`.
+Trabalho acadêmico da disciplina de Inteligência Artificial / Inteligência Computacional (CESUPA,
+2026.2, trabalho de Metaheurísticas) que **replica** o experimento de Liu, Cao & Li (2021), *Improving
+ant colony optimization algorithm with epsilon greedy and Levy flight* (Complex & Intelligent Systems
+7:1711–1722; texto em `docs/liu-cao-li-2021-greedy-levy-aco.md`, figuras em `docs/figures/`). O
+enunciado (lauda) está em `docs/lauda-metaheuristicas-2026-2.md`.
 
 Recorte: TSP simétrico, instâncias TSPLIB **eil51 / eil101 / ch150** (ótimos 426 / 629 / 6528), três
 configurações (`mmas`, `greedy_levy` e a ablação `greedy_only`), 20 trials × 1000 iterações, com
-extensão até o ótimo ou 2500 iterações (L16). A entrega final é um **notebook**
-(ainda não criado) com células que executam em ordem, saídas salvas, análise crítica em Markdown e uma
-seção inicial de declaração de uso de IA Generativa.
+extensão até o ótimo ou 2500 iterações (L16). A entrega final é o notebook
+**`replicacao_greedy_levy_aco.ipynb`** (raiz), com células que executam em ordem, saídas salvas, análise
+crítica em Markdown e uma seção inicial de declaração de uso de IA Generativa. Também há defesa oral
+(até 15 min, todos falam e precisam demonstrar domínio técnico do experimento inteiro) e slides de
+apoio. O material de estudo para a defesa fica em **`docs/guia_de_estudo.md`**.
 
 Código, comentários, docstrings, mensagens e docs estão em **português**. Mantenha assim.
+
+## Foco da disciplina (orienta todo o trabalho)
+
+A professora disse que a disciplina não é de programação; programação fica para o próximo semestre.
+O que é avaliado é a última frase da lauda: *seguir um protocolo experimental, produzir e interpretar
+resultados e desenvolver leitura crítica, análise e comunicação técnico-científica*. Na prática:
+
+- Só mexa no código quando isso servir ao experimento ou à reprodutibilidade. Nada de refatoração,
+  otimização ou recurso novo por gosto.
+- No Markdown do notebook e nos docs, explique conceitos, decisões e resultados em termos do
+  experimento e do artigo, para quem não lê código. Termo de código só quando necessário, e explicado.
+- Toda tabela ou gráfico vem com a pergunta que responde e o que a evidência mostra. A leitura crítica
+  do artigo (contradições, lacunas) faz parte da entrega.
+
+## Equipe e partes da apresentação (decididas em 2026-11-28)
+
+| Parte da apresentação | Responsável |
+|---|---|
+| 1. Introdução | Lucas Alonso de Souza Sarmento |
+| 2. ε-greedy (teoria) | Hugo Brasil dos Santos |
+| 3. Voo de Lévy (teoria) | João Felipe Pacheco Ferreira |
+| 4. Implementação das duas | Gabriel Eli de Almeida Dias |
+| 5. Resultados (nossos × artigo) | Anthony Freitas Nascimento de Oliveira |
+
+- Só Hugo e Gabriel trabalham neste repositório (e com a IA). Lucas, João e Anthony estudam para a
+  apresentação pelo artigo, pelo notebook e pelo guia de estudo.
+- **O notebook contém só o que a lauda pede:** integrantes, declaração de IA, referência, recorte,
+  execução, adaptações, resultados lado a lado e análise crítica. Roteiro de apresentação, partes por
+  integrante, quadros de resumo e perguntas da banca vão em `docs/guia_de_estudo.md` (pedido da equipe
+  em 2026-11-28).
+- `docs/guia_de_estudo.md` tem um núcleo comum que todos estudam, porque a lauda exige que todos
+  dominem o experimento, e uma seção por parte. Ao mudar um resultado ou uma decisão, atualize o
+  notebook e o guia (a tabela de números da seção 1.5 e as partes afetadas).
+- A coluna "Explica na apresentação" do painel de `docs/lacunas.md` segue essas partes. Os papéis
+  antigos P1–P5 da reunião do Lévy foram substituídos.
+- Itens `[EQUIPE: ...]`, caixas de validação do notebook e "Conferido por" são preenchidos pela
+  equipe, nunca pela IA.
 
 ## Regras do projeto (não violar)
 
@@ -34,6 +75,9 @@ Código, comentários, docstrings, mensagens e docs estão em **português**. Ma
 - **Registro de uso de IA:** cada etapa de trabalho feita com IA ganha uma entrada em `docs/uso_ia.md`
   (entrada, finalidade, o que a IA gerou / não gerou, extensão, como validou, limitações). A coluna
   "Validação (equipe)" é preenchida só pela equipe — não marque como validado.
+- **Notebook:** só lê `results/` e chama os scripts; a execução do protocolo é retomável, então ele roda
+  em segundos com os CSVs presentes. Todo número citado no Markdown tem que bater com a saída das
+  células: reexecute e confira antes de dar por pronto.
 - **Regra 3:** no máximo 4 processos (`MAX_WORKERS = 4`, o notebook-alvo é fino e esquenta). Numba só é
   mantido porque o ganho foi medido (~300× em eil51 no Windows, ~180× no Linux).
 
@@ -52,6 +96,7 @@ python scripts/run_experiment.py --extend-to-bks 2500   # continua até o ótimo
 python scripts/pilot.py                         # mede ms/iteração, projeta o tempo do protocolo, mede ganho do Numba
 python scripts/run_experiment.py --configs mmas_2opt greedy_levy_2opt greedy_only_2opt --extend-to-bks 2500 --out results/diag_l15
 bash scripts/diag_l15_autores.sh /home/hugo/code/greedylevyacotsp   # compila e roda o código dos autores (L15)
+.venv/bin/jupyter nbconvert --to notebook --execute --inplace replicacao_greedy_levy_aco.ipynb   # reexecuta o notebook e salva as saídas
 ```
 
 Não há linter nem build configurados. A primeira execução compila os kernels Numba (alguns segundos).
@@ -93,8 +138,8 @@ Não há linter nem build configurados. A primeira execução compila os kernels
 
 ## Contexto dos resultados
 
-Todos os 180 trials do protocolo chegam ao ótimo antes da iteração 30, contra centenas na Tab. 4. O código
+Todos os 180 trials do protocolo chegam ao ótimo até a iteração 30, contra centenas na Tab. 4. O código
 dos autores, compilado e rodado com os mesmos parâmetros, dá a mesma distribuição que o nosso (L15 em
-`docs/lacunas.md`): a Tab. 4 não é reproduzível nem com ele, e a causa não foi encontrada. Com 3-opt,
-`greedy_only` ≈ `greedy_levy`. Não há Max-Min publicado para eil51/eil101 (L17). Resultados de
+`docs/lacunas.md`): a Tab. 4 não é reproduzível nem com ele, e a causa não foi encontrada. Com 3-opt e com 2-opt,
+`greedy_only` ≈ `greedy_levy` (o efeito vem do ε, não do Lévy). Não há Max-Min publicado para eil51/eil101 (L17). Resultados de
 PACO-3Opt e PSO-ACO-3Opt são copiados do artigo, não implementados.

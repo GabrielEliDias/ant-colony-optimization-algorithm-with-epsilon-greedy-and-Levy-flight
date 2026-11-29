@@ -1,7 +1,8 @@
 # Lacunas, contradições e adaptações
 
 Artigo: Liu, Cao & Li (2021), *Improving ant colony optimization algorithm with epsilon greedy
-and Levy flight*, Complex & Intelligent Systems 7:1711–1722 (arquivo `docs/s40747-020-00138-3.pdf`).
+and Levy flight*, Complex & Intelligent Systems 7:1711–1722 (o PDF original, `s40747-020-00138-3.pdf`,
+foi convertido para `docs/liu-cao-li-2021-greedy-levy-aco.md`).
 Páginas citadas pela numeração interna do PDF (p. 1 = 1711, p. 5 = 1715, p. 6 = 1716, ...).
 
 **Como ler.** Cada item traz o trecho do artigo, as opções possíveis, a **escolha provisória**
@@ -50,41 +51,46 @@ justificativa (artigo, código dos autores ou adaptação nossa); (3) onde está
 (`docs/decisao_levy.md`) → **C** votação rápida + implementação pela IA → **D** declarar →
 **E** limitações. Os lotes B e C mudam o código e precisam fechar **antes** da execução completa.
 
-Papéis (P1–P5) conforme a divisão da reunião do Lévy: P1 mecanismo, P2 fórmulas do artigo,
-P3 código dos autores, P4 consequências e simulação, P5 implementação e testes.
+**Quem explica cada item na apresentação.** As partes foram decididas pela equipe em 2026-11-28 e
+substituem os papéis P1–P5 da reunião do Lévy: Lucas (1. Introdução), Hugo (2. ε-greedy), João
+(3. voo de Lévy), Gabriel (4. implementação) e Anthony (5. resultados). A IA distribuiu os itens pelas
+partes de acordo com o tema de cada lacuna; a equipe ajusta. A coluna "Conferido por" registra outra
+coisa: o nome de quem conferiu o item, preenchido pela equipe. Como só Hugo e Gabriel
+trabalham no repositório, a conferência contra o código dos autores tende a ficar com eles. O que
+cada um estuda para a defesa está em `docs/guia_de_estudo.md`.
 
-| ID | Lote | Status proposto | Ação para fechar | Responsável | Conferido por |
+| ID | Lote | Status proposto | Ação para fechar | Explica na apresentação | Conferido por |
 |----|------|-----------------|------------------|-------------|---------------|
-| L01 | B | `DECIDIDO (fonte citada)`: usar `1 − P_now` | decidido com D1 (a); `levy_adjust()` escrita pela IA a pedido da equipe; falta conferência | P2 / P5 | |
-| L02 | B | `DECIDIDO (equipe)`: condição `>` do código, sem limite em S | D2 decidido (`>`); implementado; falta conferência | P5 | |
-| L03 | A | `DECIDIDO (fonte citada)` | conferir `ants.c:633–676` | P1 | |
-| L04 | A | `DECIDIDO (fonte citada)`: sorteio novo ≡ reescala do código | conferir `ants.c:633–636` | P3 | |
-| L05 | B | `DECIDIDO (fonte citada)`: P_thr = 0 ⇒ sempre ligado | D3 decidido: `greedy_only` entra no protocolo; falta conferência | P2 / P4 | |
-| L06 | A | `DECIDIDO (equipe) — ADAPTAÇÃO`: desligar pela flag | só confirmar | P2 | |
-| L07 | A | `DECIDIDO (fonte citada)` | conferir a ordenação e a roleta em `ants.c` | P1 | |
-| L08 | A | `DECIDIDO (fonte citada)` | conferir `ants.c:578–627` | P1 | |
-| L09 | A | `DECIDIDO (fonte citada)` | conferir `acotsp.c:183, 276–277` | P3 | |
-| L10 | C | ver L27 | implementado com L27; falta conferência | IA | |
-| L11 | A + C | cronograma: `DECIDIDO (fonte citada)`; quantidade: ver L26 | conferir `acotsp.c:416–443`; 2/L implementado (L26) | P3 | |
-| L12 | A | `DECIDIDO (fonte citada)` | conferir `acotsp.c:304–318` | P3 | |
-| L13 | A + E | estrutura: `DECIDIDO (fonte citada)`; implementação própria: `LIMITAÇÃO` | conferir `acotsp.c:200–235` | P3 | |
-| L14 | A | `DECIDIDO (fonte citada)` (resolvida por L08 e L10) | — | P1 | |
-| L15 | A + E | definição: `DECIDIDO (fonte citada)`; diferença de ~100×: `LIMITAÇÃO` | diagnóstico feito em 2026-11-28 (ver L15): o código dos autores dá os nossos números, não os publicados; escrever a limitação no notebook | P4 | |
-| L16 | C | `DECIDIDO (equipe) — ADAPTAÇÃO`: `--extend-to-bks 2500` | votado em 2026-11-28: (b), teto 2500; implementado | P4 | |
-| L17 | E | `LIMITAÇÃO` | escrever no notebook | P4 | |
-| L18 | D | `DECLARADO` (desvio-padrão amostral) | — | — | |
-| L19 | D | `DECLARADO` (Error% × 100) | — | — | |
-| L20 | D | `DECLARADO` (régua de variação entre rodadas) | — | — | |
-| L21 | D | `DECLARADO` (sementes fixas) | — | — | |
-| L22 | D | `DECLARADO` (C × Python) | — | — | |
-| L23 | D | `DECLARADO` (justificar a escolha das instâncias) | — | — | |
-| L24 | D | `DECLARADO` (explicada pelo código, L25) | — | P2 | |
-| L25 | B | `DECIDIDO (equipe)`: recomendação (a), o A divide | D1 decidido (a); implementado; falta conferência | P3 / P4 / P5 | |
-| L26 | C | `DECIDIDO (equipe) — ADAPTAÇÃO`: alinhar (2/L) | D4 decidido e implementado em `src/aco.py`; falta conferência | IA | |
-| L27 | C | `DECIDIDO (equipe) — ADAPTAÇÃO`: alinhar (2-opt no τ0) | D4 decidido e implementado em `src/aco.py`; falta conferência | IA | |
-| L28 | C | `DECIDIDO (equipe) — ADAPTAÇÃO`: sem limite superior, como no código | decidido em 2026-11-28 e implementado; falta conferência | IA | |
-| Bloco D | D | `DECLARADO` → análise crítica | — | — | |
-| Scripts ausentes (H) | E | `LIMITAÇÃO` | escrever no notebook | P3 | |
+| L01 | B | `DECIDIDO (fonte citada)`: usar `1 − P_now` | decidido com D1 (a); `levy_adjust()` escrita pela IA a pedido da equipe; falta conferência | João | |
+| L02 | B | `DECIDIDO (equipe)`: condição `>` do código, sem limite em S | D2 decidido (`>`); implementado; falta conferência | João | |
+| L03 | A | `DECIDIDO (fonte citada)` | conferir `ants.c:633–676` | João | |
+| L04 | A | `DECIDIDO (fonte citada)`: sorteio novo ≡ reescala do código | conferir `ants.c:633–636` | Hugo | |
+| L05 | B | `DECIDIDO (fonte citada)`: P_thr = 0 ⇒ sempre ligado | D3 decidido: `greedy_only` entra no protocolo; falta conferência | João | |
+| L06 | A | `DECIDIDO (equipe) — ADAPTAÇÃO`: desligar pela flag | só confirmar | João | |
+| L07 | A | `DECIDIDO (fonte citada)` | conferir a ordenação e a roleta em `ants.c` | João | |
+| L08 | A | `DECIDIDO (fonte citada)` | conferir `ants.c:578–627` | Hugo | |
+| L09 | A | `DECIDIDO (fonte citada)` | conferir `acotsp.c:183, 276–277` | Gabriel | |
+| L10 | C | ver L27 | implementado com L27; falta conferência | Gabriel | |
+| L11 | A + C | cronograma: `DECIDIDO (fonte citada)`; quantidade: ver L26 | conferir `acotsp.c:416–443`; 2/L implementado (L26) | Gabriel | |
+| L12 | A | `DECIDIDO (fonte citada)` | conferir `acotsp.c:304–318` | Gabriel | |
+| L13 | A + E | estrutura: `DECIDIDO (fonte citada)`; implementação própria: `LIMITAÇÃO` | conferir `acotsp.c:200–235` | Gabriel | |
+| L14 | A | `DECIDIDO (fonte citada)` (resolvida por L08 e L10) | — | Gabriel | |
+| L15 | A + E | definição: `DECIDIDO (fonte citada)`; diferença de ~100×: `LIMITAÇÃO` | diagnóstico feito em 2026-11-28 (ver L15): o código dos autores dá os nossos números, não os publicados; limitação escrita no notebook (seções 11 e 14) | Anthony | |
+| L16 | C | `DECIDIDO (equipe) — ADAPTAÇÃO`: `--extend-to-bks 2500` | votado em 2026-11-28: (b), teto 2500; implementado | Anthony | |
+| L17 | E | `LIMITAÇÃO` | escrita no notebook (seções 10.3 e 14) | Anthony | |
+| L18 | D | `DECLARADO` (desvio-padrão amostral) | — | Anthony | |
+| L19 | D | `DECLARADO` (Error% × 100) | — | Anthony | |
+| L20 | D | `DECLARADO` (régua de variação entre rodadas) | — | Anthony | |
+| L21 | D | `DECLARADO` (sementes fixas) | — | Gabriel | |
+| L22 | D | `DECLARADO` (C × Python) | — | Gabriel | |
+| L23 | D | `DECLARADO` (justificar a escolha das instâncias) | — | Lucas | |
+| L24 | D | `DECLARADO` (explicada pelo código, L25) | — | João | |
+| L25 | B | `DECIDIDO (equipe)`: recomendação (a), o A divide | D1 decidido (a); implementado; falta conferência | João | |
+| L26 | C | `DECIDIDO (equipe) — ADAPTAÇÃO`: alinhar (2/L) | D4 decidido e implementado em `src/aco.py`; falta conferência | Gabriel | |
+| L27 | C | `DECIDIDO (equipe) — ADAPTAÇÃO`: alinhar (2-opt no τ0) | D4 decidido e implementado em `src/aco.py`; falta conferência | Gabriel | |
+| L28 | C | `DECIDIDO (equipe) — ADAPTAÇÃO`: sem limite superior, como no código | decidido em 2026-11-28 e implementado; falta conferência | Gabriel | |
+| Bloco D | D | `DECLARADO` → análise crítica | — | Anthony (análise crítica, seção 13) | |
+| Scripts ausentes (H) | E | `LIMITAÇÃO` | escrita no notebook (seções 11 e 13) | Gabriel | |
 
 Ao fechar um item, troque também o status no cabeçalho dele (ex.: `### L12 — … · DECIDIDO (fonte citada)`).
 
@@ -343,7 +349,9 @@ vêm dessas duas fontes **de memória**; precisam ser conferidas (ver bloco E).
   - **O código publicado, com os parâmetros publicados, não gera os números da Tab. 4.** Ele chega
     ao ótimo em 1 a 15 iterações, e não em centenas.
   - Nenhuma variante da busca local reproduz a Tab. 4. Com 2-opt as iterações sobem para centenas,
-    mas o greedy–Lévy fica pior que o Max-Min nas duas implementações, ao contrário do artigo.
+    sem padrão estável: em ch150 o greedy–Lévy fica pior que o Max-Min nas duas implementações, ao
+    contrário do artigo; em eil51 e eil101 o sinal muda conforme a implementação (corrigido em
+    2026-11-28 ao montar o notebook; a versão anterior dizia "pior nas duas implementações" sem ressalva).
     Sem busca local, quase nenhum trial chega ao ótimo em 2500 iterações. E nenhuma delas tem o
     piso estreito da Tab. 4 (eil51 entre 121 e 142 em 14 dos 20 trials).
   - Contagens alternativas também não batem. No momento em que o ótimo aparece, os tours
@@ -355,8 +363,10 @@ vêm dessas duas fontes **de memória**; precisam ser conferidas (ver bloco E).
 - **Status proposto.** `LIMITAÇÃO`: a coluna "iterações até o ótimo" da Tab. 4 não é reproduzível
   nem com o código dos autores. Os comprimentos (Tab. 5–6) continuam comparáveis, e o nosso
   greedy–Lévy chega ao ótimo em todos os trials.
-- **Achado lateral.** Com 3-opt, `greedy_only` e `greedy_levy` ficam praticamente iguais: o ganho
-  sobre o Max-Min vem do ε. Com 2-opt, o Lévy piora o resultado.
+- **Achado lateral.** `greedy_only` e `greedy_levy` ficam iguais com 3-opt (Mann-Whitney, p ≥ 0,47) e
+  também com 2-opt (p = 0,10 / 1,0 / 0,98): o ganho ou a perda em relação ao Max-Min vem do ε, e o
+  Lévy não tem efeito mensurável. (Correção de 2026-11-28: a versão anterior dizia que, com 2-opt, o
+  Lévy piora o resultado; quem piora em ch150 é o ε-greedy, com ou sem Lévy.)
 
 ### L16 — A Tab. 4 não tem teto de 1000 iterações · DECIDIDO (equipe) — ADAPTAÇÃO
 - **Trecho.** Título da Tab. 4: "Iterations … to achieve the best-known solution"; rodapé: "bold
@@ -483,7 +493,7 @@ de `ADAPTAÇÃO` para `FONTE CITADA (…)`, com o link e a linha de código.
 | L13 | `src/localsearch.py`: 3-opt **próprio** (não é cópia do `three_opt_first` do ACOTSP): 7 reconexões, ganho exato, cortes podados pela lista de 20 vizinhos com critério de ganho parcial positivo, primeira melhoria, don't-look bits, todas as formigas. `ADAPTAÇÃO` |
 | L15 | 1 iteração = 1 ciclo da colônia; CSV grava também `tours_built` e `ls_moves` acumulados. Diagnóstico: configs `*_2opt` em `CONFIGS` (resultados em `results/diag_l15/`) e `scripts/diag_l15_autores.sh` (código dos autores, saída em `results/diag_l15/autores/`) |
 | L16 | `--iters` (parada) e `--extend-to-bks` (continuar até o ótimo) em `scripts/run_experiment.py` |
-| L19 | a calcular no notebook como `100·(média − ótimo)/ótimo` |
+| L19 | `erro_pct()` em `replicacao_greedy_levy_aco.ipynb` (seção 10.1): `100·(média − ótimo)/ótimo` |
 | L21 | `trial_seed()` em `scripts/run_experiment.py`: `SeedSequence([20210331, crc32(instância), trial])` |
 | η | `η = 1/d` (Eq. 1); o código recusa instâncias com distância zero entre cidades distintas |
 | Max-Min | `CONFIGS["mmas"]`: ε = 0, Lévy off. Passa pela mesma ordenação do Alg. 1 (não muda a distribuição da roleta, só qual cidade sai para um mesmo número sorteado) |

@@ -122,21 +122,23 @@ Para valer como implementada, a função ainda precisa de três coisas:
 ## 4. Registro da decisão (preencher na reunião)
 
 Em 2026-11-28 a equipe adotou as recomendações deste documento. A IA marcou as caixas a pedido
-da equipe. As colunas de nomes continuam em branco.
+da equipe. A coluna "Quem explica na defesa" segue as partes da apresentação que a equipe definiu no
+mesmo dia (`CLAUDE.md`, seção "Equipe"): João explica o mecanismo de Lévy, Gabriel a implementação e
+Anthony o resultado da ablação. A distribuição foi proposta pela IA; a equipe ajusta.
 
 | Item | Decisão do grupo | Quem explica na defesa |
 |---|---|---|
-| D1 — A | ☒ (a) divide (código) ☐ (b) multiplica (Eq. 6) | |
-| D2 — condição | ☒ `>` (código) ☐ `≥` (Eq. 6) | |
-| D3 — `greedy_only` | ☒ rodar ☐ não rodar | |
-| D3 — variante Eq. 6 | ☐ rodar ☐ não rodar (em aberto: a recomendação só exige `greedy_only`, e a 2ª função de Lévy também seria escrita pela equipe) | |
-| D4 — depósito 2/L (L26) | ☒ alinhar ☐ manter 1/L | |
-| D4 — τ0 com 2-opt (L27) | ☒ alinhar ☐ manter | |
-| Quem escreve `levy_adjust()` | a IA, a pedido da equipe (2026-11-28); declarado em `docs/uso_ia.md` | |
+| D1 — A | ☒ (a) divide (código) ☐ (b) multiplica (Eq. 6) | João |
+| D2 — condição | ☒ `>` (código) ☐ `≥` (Eq. 6) | João |
+| D3 — `greedy_only` | ☒ rodar ☐ não rodar | João (por que rodar) / Anthony (o que deu) |
+| D3 — variante Eq. 6 | ☐ rodar ☐ não rodar (em aberto: a recomendação só exige `greedy_only`, e a 2ª função de Lévy também seria escrita pela equipe) | — (não rodada) |
+| D4 — depósito 2/L (L26) | ☒ alinhar ☐ manter 1/L | Gabriel |
+| D4 — τ0 com 2-opt (L27) | ☒ alinhar ☐ manter | Gabriel |
+| Quem escreve `levy_adjust()` | a IA, a pedido da equipe (2026-11-28); declarado em `docs/uso_ia.md` | Gabriel |
 
 Depois da reunião:
 - em `docs/lacunas.md`, mudar L01, L02, L04, L05 e L25–L27 de `ABERTO` para `DECIDIDO (equipe)`;
 - em `docs/uso_ia.md`, registrar que o corpo de `levy_adjust()` é da equipe.
 
-A lauda pede que cada integrante explique uma decisão do protocolo no acompanhamento. As linhas
-acima dão uma decisão por pessoa.
+Na defesa final, cada decisão é explicada por quem apresenta a parte em que ela entra (parte 3 do
+`docs/guia_de_estudo.md` para D1 a D3, parte 4 para D4, parte 5 para o resultado da ablação).

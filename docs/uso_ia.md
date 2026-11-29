@@ -7,6 +7,10 @@ Uma entrada por etapa. A coluna "Validação" só é preenchida pela equipe depo
 **Ferramenta (todas as etapas até aqui):** Claude Code (modelo Claude Opus 5.5, Anthropic),
 no app desktop Claude, com acesso de leitura e escrita à pasta do projeto.
 
+**Quem trabalha com a ferramenta:** os dois integrantes que trabalham no repositório, Hugo Brasil dos
+Santos e Gabriel Eli de Almeida Dias (informado pela equipe em 2026-11-28). Lucas, João e Anthony
+preparam a apresentação a partir do artigo e dos resultados.
+
 ---
 
 ## Etapa 1 — Leitura dos documentos e levantamento de lacunas (2026-11-22)
@@ -77,3 +81,45 @@ de `lacunas.md`) ainda não têm entrada própria neste registro.
 | **Resultado** | O código dos autores, com os parâmetros do artigo e 3-opt, chega ao ótimo em 1 a 15 iterações (mediana), igual ao nosso. Não gera os números da Tab. 4. Nem 2-opt, nem a ausência de busca local, nem contagens alternativas (tours, movimentos do 3-opt) reproduzem a tabela |
 | **Limitações conhecidas** | (i) A IA disparou uma primeira rodada do código dos autores em paralelo com a do 2-opt, passando de 4 processos (regra 3). Ela foi interrompida em menos de um minuto e refeita depois, um processo por vez; nenhum resultado vem dela. (ii) A causa da diferença com a Tab. 4 não foi encontrada; as explicações que restam não podem ser verificadas com o que os autores publicaram. (iii) O nosso 2-opt é uma redução do nosso 3-opt, não o `two_opt_first` deles, e as duas versões dão distribuições diferentes em parte das células |
 | **Validação (equipe)** | _pendente_ — rodar `scripts/diag_l15_autores.sh` de novo e conferir a tabela da L15 |
+
+## Etapa 6 — Notebook final (2026-11-28)
+
+| | |
+|---|---|
+| **Entrada** | Pedido da equipe: verificar se havia tudo o que é necessário e montar o notebook final, na raiz do projeto, cobrindo o que a lauda pede |
+| **Finalidade** | Reunir declaração de IA, recorte, adaptações, execução, auditoria, comparação lado a lado com o artigo, diagnóstico da L15 e análise crítica num notebook que executa em ordem |
+| **O que a IA gerou** | `replicacao_greedy_levy_aco.ipynb` inteiro (código e texto Markdown), executado com `nbconvert` e com as saídas salvas. Instalação de `ipykernel`, `nbconvert` e `nbformat` no `.venv` e versões fixadas em `requirements.txt`. `.ipynb_checkpoints/` no `.gitignore`. Atualizações em `CLAUDE.md` e no bloco G de `lacunas.md` (L19) |
+| **Correção feita** | Ao conferir os números do texto, a IA achou um erro em `lacunas.md` (L15), escrito por ela na etapa 5: "com 2-opt, o Lévy piora o resultado" e "o greedy–Lévy fica pior que o Max-Min nas duas implementações". Os dados mostram que, com 2-opt, `greedy_only` fica igual ao `greedy_levy` (Mann-Whitney p = 0,10 / 1,0 / 0,98) e que o greedy–Lévy só é pior que o Max-Min nas duas implementações em ch150. O texto da L15 foi corrigido, com a correção indicada |
+| **O que a IA NÃO gerou** | Os nomes dos integrantes e os itens marcados `[EQUIPE: ...]` no notebook. As caixas de "Verificações da equipe" da seção 1 ficaram desmarcadas. Nenhum experimento novo foi rodado: o notebook lê os CSVs das etapas 4 e 5 (a célula de execução só confirma que os 360 já existem) |
+| **Extensão** | Notebook: 45 células (18 de código), 100% IA |
+| **Como a IA validou** | (i) Execução completa do notebook em ordem, sem erro (contagem 1 a 18). (ii) Cada número citado no Markdown foi conferido contra a saída das células e contra um script separado de rascunho. (iii) As listas transcritas das Tab. 4 e 5 são conferidas no próprio notebook contra as médias, os máximos e os extremos publicados. (iv) A auditoria dos 360 CSVs usa um leitor de `.tsp` escrito no notebook, sem `src/`. (v) Os três gráficos foram renderizados e inspecionados (sobreposição de rótulos, títulos) |
+| **Limitações conhecidas** | (i) O texto da análise crítica é da IA; a equipe precisa reler e ajustar ao próprio entendimento antes da defesa. (ii) A paleta dos gráficos não passou pelo validador de daltonismo da skill de visualização (sem `node` na máquina); usa os três primeiros tons da paleta de referência, documentados como aprovados. (iii) A etapa de 2026-11-23 (consulta ao código dos autores) continua sem entrada própria neste registro |
+| **Validação (equipe)** | _pendente_ — preencher os nomes e os itens `[EQUIPE: ...]`; marcar as caixas da seção 1 do notebook depois de conferir; reler as seções 10 a 15 |
+
+## Etapa 7 — Reorganização pelo foco da disciplina e pelas partes da apresentação (2026-11-28)
+
+| | |
+|---|---|
+| **Entrada** | Informação da equipe: a disciplina não é de programação (programação fica para o próximo semestre); o foco é o da última frase da lauda (protocolo, interpretação, leitura crítica, comunicação). Partes da apresentação e responsáveis: Lucas (introdução), Hugo (ε-greedy), João (voo de Lévy), Gabriel (implementação), Anthony (resultados). Só Hugo e Gabriel trabalham no repositório |
+| **Finalidade** | Refletir o foco e os papéis no `CLAUDE.md`, nos documentos e no notebook, e tornar o notebook material de estudo para quem não lê código |
+| **O que a IA gerou** | Notebook reorganizado nas cinco partes da apresentação, cada uma com abertura (quem apresenta) e quadro "Em resumo"; seções novas de teoria do ε-greedy (6) e do voo de Lévy (7) com base no texto do artigo; exemplo com uma lista de candidatos real de eil51 (cidade 1, 20 vizinhos, início da execução) e dois gráficos; figuras 1, 2 e 3 do artigo inseridas; seção 3 com o foco do trabalho e o roteiro; declaração de IA com os papéis e sugestão de quem confere cada item. `CLAUDE.md`: seções "Foco da disciplina" e "Equipe". `lacunas.md`: coluna "Explica na apresentação" com nomes no lugar de P1–P5, e ações já cumpridas atualizadas (L15, L17, scripts ausentes). `decisao_levy.md`: coluna "Quem explica na defesa" preenchida pelas partes |
+| **O que a IA NÃO gerou** | A divisão das partes e os responsáveis (decisão da equipe). As colunas "Conferido por", as caixas de validação e os itens `[EQUIPE: ...]` continuam em branco. Nenhum código de `src/` ou `scripts/` mudou; nenhum experimento novo foi rodado |
+| **Extensão** | Notebook: 57 células (20 de código, das quais 18 reaproveitadas sem mudança de lógica e 2 novas, do exemplo da lista de candidatos). Texto dos documentos citados acima |
+| **Decisões da IA a conferir** | (i) A distribuição das lacunas e das decisões D1–D4 pelas cinco partes, feita pelo tema de cada item. (ii) A inferência de que quem trabalha com a ferramenta são Hugo e Gabriel, a partir de "só os dois trabalham no repositório" |
+| **Como a IA validou** | (i) Notebook executado em ordem, sem erro (contagem 1 a 20). (ii) Números novos conferidos contra a saída: no exemplo de eil51, o 1º candidato tem 21,0% de chance com a roleta, 92,1% com o ε-greedy e 93,2% com o greedy–Lévy; o Lévy muda 1,9 ponto percentual da distribuição de escolhas. O texto tinha "pouco mais de 1 ponto" e foi corrigido. (iii) Todas as referências "seção N" do notebook conferidas depois da renumeração. (iv) Gráficos renderizados e inspecionados |
+| **Limitações conhecidas** | (i) O exemplo da lista de candidatos vale para o início da execução (feromônio uniforme); com o feromônio acumulado, a lista fica mais concentrada. O texto diz isso. (ii) A ligação entre o passo da Eq. 4 e a distribuição de Pareto de índice 1 vem da análise da L24, não do artigo |
+| **Validação (equipe)** | _pendente_ — cada responsável relê a sua parte do notebook; a equipe confirma ou ajusta a distribuição das lacunas pelas partes |
+
+## Etapa 8 — Notebook de volta ao que a lauda pede; guia de estudo separado (2026-11-28)
+
+| | |
+|---|---|
+| **Entrada** | Avaliação da equipe: a etapa 7 transformou o notebook num roteiro de apresentação. Pedido: deixar no notebook só o que a lauda pede e pôr o material de estudo num arquivo separado em `docs/`, lembrando que a lauda exige que todos os integrantes demonstrem domínio técnico do experimento. Pedido seguinte: revisar os textos da sessão com o *humanizer* e o código com o *ponytail* |
+| **Finalidade** | Separar a entrega (notebook) do material de estudo (guia) |
+| **O que a IA gerou** | Notebook regenerado a partir da versão da etapa 6 (16 seções, sem partes, quadros "Em resumo" ou roteiro), com os integrantes por nome e a declaração de IA atualizada. `docs/guia_de_estudo.md`: núcleo comum para todos (o experimento, o algoritmo, o protocolo, os números para saber de cor, o que se pode e o que não se pode concluir, as decisões que mais pesaram, glossário), uma seção por parte com o que contar, o que dominar, onde estudar e perguntas prováveis da banca, perguntas para qualquer integrante, frases de passagem entre as partes e lista de verificação. Ajustes em `CLAUDE.md`, `lacunas.md` e `decisao_levy.md` para apontar para o guia e para a numeração atual do notebook |
+| **O que mudou em relação à etapa 7** | A reorganização do notebook por partes foi desfeita. A teoria do ε-greedy e do voo de Lévy, as figuras do artigo e o exemplo da lista de candidatos de eil51 saíram do notebook e foram para o guia (o exemplo virou uma tabela com os valores já calculados) |
+| **Revisão de texto e código** | Texto revisado com a skill *humanizer* (notebook, guia, seções novas do `CLAUDE.md`, trechos de `lacunas.md`): rótulos em negrito viraram subtítulos ou prosa, travessões usados como conectivo saíram, fechos que repetiam o parágrafo foram cortados. A citação da lauda no guia foi corrigida: tinha negritos acrescentados pela IA e faltava o trecho "mesmo com a entrega do código". O notebook dizia rodar "em cerca de 1 minuto"; leva menos (cerca de 8 s com os resultados presentes). Código das células revisado com a skill *ponytail*: import sem uso e `print` de depuração removidos; uma função de uso único, um `groupby().apply` e um `apply`/`map` aninhado trocados por formas diretas. As saídas do notebook ficaram idênticas |
+| **O que a IA NÃO gerou** | A divisão das partes e os responsáveis (decisão da equipe). Os itens `[EQUIPE: ...]` do guia (quem prepara slides e print do CiteScore; a resposta de cada um sobre a própria contribuição) |
+| **Como a IA validou** | (i) Notebook executado em ordem, sem erro. (ii) Os números do guia foram tirados das saídas do notebook e das contas já conferidas nas etapas 6 e 7. (iii) As citações de página do guia que a IA não tinha conferido (intervalos como "p. 7–10") foram trocadas pelos nomes das seções do artigo; ficaram só as páginas que `lacunas.md` já cita (p. 4, 5 e 6) |
+| **Limitações conhecidas** | (i) Os tempos por parte e as respostas às perguntas prováveis são sugestões da IA. (ii) O exemplo da lista de candidatos não está no notebook; os valores do guia vêm de um cálculo feito na etapa 7 |
+| **Validação (equipe)** | _pendente_ — cada integrante lê o núcleo comum e a sua parte do guia e corrige o que não corresponder ao entendimento do grupo |
