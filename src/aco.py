@@ -7,7 +7,7 @@ Valores marcados "ACOTSP" foram conferidos no código dos autores (lacunas.md, b
 from __future__ import annotations
 
 import time
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 
 import numpy as np
 
@@ -44,6 +44,8 @@ CONFIGS = {
     # Ablação (L05, D3): ε-greedy sem Lévy.
     "greedy_only": Config("greedy_only", epsilon=0.9, levy=False),
 }
+# Diagnóstico da L15: as mesmas configs com 2-opt no lugar do 3-opt.
+CONFIGS |= {f"{k}_2opt": replace(c, name=f"{k}_2opt", local_search="2opt") for k, c in list(CONFIGS.items())}
 
 
 # ---------------------------------------------------------------- kernels (Numba ou Python puro)
@@ -293,7 +295,8 @@ def run_trial(inst: Instance, cfg: Config, iterations: int, seed: int,
         if bks is not None and iter_to_bks is None and bs_len <= bks:
             iter_to_bks = it
 
-        # Atualização MMAS: evaporação, depósito (L11; 2/L como no código dos autores, L26), limites (L09)
+        # Atualização MMAS: evaporação, depósito (L11; 2/L como no código dos autores, L26) e só o
+        # limite inferior (L09, L28: com busca local o código dos autores não aplica τmax)
         tau *= (1.0 - cfg.rho)
         if it % u_gb:
             _deposit(tau, tours[ib], 2.0 / ib_len)
@@ -301,7 +304,7 @@ def run_trial(inst: Instance, cfg: Config, iterations: int, seed: int,
             _deposit(tau, bs_tour, 2.0 / bs_len)
         else:
             _deposit(tau, rb_tour, 2.0 / rb_len)
-        np.clip(tau, trail_min, trail_max, out=tau)
+        np.maximum(tau, trail_min, out=tau)
         u_gb = _u_gb(it - restart_iter)
 
         # Reinício (L12)

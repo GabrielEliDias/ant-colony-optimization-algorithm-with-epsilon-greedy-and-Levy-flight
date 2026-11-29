@@ -112,9 +112,9 @@ Com A = 0,4 e P_thr = 0:
 Condição: com P_thr = 0,3 e `p_levy = 0,2`, a função tem que devolver `p_now` sem alteração.
 
 Para valer como implementada, a função ainda precisa de três coisas:
-- [ ] passar no Numba (só contas e `if`);
-- [ ] ter os valores acima em `tests/test_levy.py`;
-- [ ] substituir `test_greedy_levy_needs_team_implementation` em `tests/test_aco.py` por um teste
+- [x] passar no Numba (só contas e `if`);
+- [x] ter os valores acima em `tests/test_levy.py`;
+- [x] substituir `test_greedy_levy_needs_team_implementation` em `tests/test_aco.py` por um teste
       de que `greedy_levy` roda e não gera tours inválidos.
 
 ---
@@ -132,7 +132,7 @@ da equipe. As colunas de nomes continuam em branco.
 | D3 — variante Eq. 6 | ☐ rodar ☐ não rodar (em aberto: a recomendação só exige `greedy_only`, e a 2ª função de Lévy também seria escrita pela equipe) | |
 | D4 — depósito 2/L (L26) | ☒ alinhar ☐ manter 1/L | |
 | D4 — τ0 com 2-opt (L27) | ☒ alinhar ☐ manter | |
-| Quem escreve `levy_adjust()` | | |
+| Quem escreve `levy_adjust()` | a IA, a pedido da equipe (2026-11-28); declarado em `docs/uso_ia.md` | |
 
 Depois da reunião:
 - em `docs/lacunas.md`, mudar L01, L02, L04, L05 e L25–L27 de `ABERTO` para `DECIDIDO (equipe)`;

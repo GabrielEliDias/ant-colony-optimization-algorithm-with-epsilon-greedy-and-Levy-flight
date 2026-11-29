@@ -1,9 +1,9 @@
-"""Piloto (passo 5): mede s/iteração do Max-Min e projeta o tempo do protocolo completo.
+"""Piloto (passo 5): mede s/iteração de cada config do protocolo e projeta o tempo completo.
 
     python scripts/pilot.py              # roda e imprime o relatório
     python scripts/pilot.py --budget-h 4
 
-Rodadas (config mmas, 1 processo, para medir tempo sem disputa de CPU):
+Rodadas (cada config de DEFAULT_CONFIGS, 1 processo, para medir tempo sem disputa de CPU):
   * eil51  — 3 trials × 200 iterações   (pedido do protocolo)
   * ch150  — 1 trial  × 20 iterações    (pedido do protocolo)
   * eil101 — 1 trial  × 20 iterações    (extra, só para a projeção não precisar interpolar)
@@ -27,12 +27,12 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from scripts.run_experiment import BASE_SEED, csv_path, run_job  # noqa: E402
+from scripts.run_experiment import BASE_SEED, DEFAULT_CONFIGS, csv_path, run_job  # noqa: E402
 from src.aco import CONFIGS, run_trial  # noqa: E402
 from src.tsp import load_instance  # noqa: E402
 
 PILOT_RUNS = [("eil51", 3, 200), ("ch150", 1, 20), ("eil101", 1, 20)]
-PROTOCOL = {"instances": ["eil51", "eil101", "ch150"], "configs": 2, "trials": 20, "iters": 1000}
+PROTOCOL = {"instances": ["eil51", "eil101", "ch150"], "trials": 20, "iters": 1000}
 
 
 def _s_per_iter(df: pd.DataFrame) -> float:
@@ -67,15 +67,15 @@ def main(argv=None) -> int:
     print(f"compilação/aquecimento: {time.perf_counter() - t:.1f}s")
 
     per_trial = []
-    for inst, trials, iters in PILOT_RUNS:
+    for (inst, trials, iters), cfg in ((run, c) for run in PILOT_RUNS for c in DEFAULT_CONFIGS):
         for tr in range(1, trials + 1):
-            p = csv_path(args.out, inst, "mmas", tr)
+            p = csv_path(args.out, inst, cfg, tr)
             if p.exists():
                 p.unlink()  # piloto sempre mede de novo
-            r = run_job(inst, "mmas", tr, iters, 0, BASE_SEED, str(args.out))
+            r = run_job(inst, cfg, tr, iters, 0, BASE_SEED, str(args.out))
             df = pd.read_csv(r["path"], comment="#")
             per_trial.append({
-                "instance": inst, "trial": tr, "iters": iters,
+                "instance": inst, "config": cfg, "trial": tr, "iters": iters,
                 "best_len": int(df["best_so_far"].iloc[-1]),
                 "best_iter": int(r["best_iter"]),
                 "min_iter_best": int(df["iter_best"].min()),
@@ -83,15 +83,15 @@ def main(argv=None) -> int:
                 "s_per_iter": _s_per_iter(df),
                 "restarts": int(df["restart"].sum()),
             })
-            print(f"  {inst} t{tr}: best={per_trial[-1]['best_len']} na it {r['best_iter']}, "
+            print(f"  {inst} {cfg} t{tr}: best={per_trial[-1]['best_len']} na it {r['best_iter']}, "
                   f"{per_trial[-1]['s_per_iter']*1000:.1f} ms/it, inválidos={per_trial[-1]['invalid_tours']}")
 
     pt = pd.DataFrame(per_trial)
-    s_it = pt.groupby("instance")["s_per_iter"].mean().to_dict()
+    s_it = {f"{i}/{c}": v for (i, c), v in pt.groupby(["instance", "config"])["s_per_iter"].mean().items()}
 
-    # Projeção: supõe greedy_levy ≈ mmas em custo por iteração (a medir quando levy_adjust existir)
-    per_inst_h = {i: s_it[i] * PROTOCOL["configs"] * PROTOCOL["trials"] * PROTOCOL["iters"] / 3600
-                  for i in PROTOCOL["instances"]}
+    # Projeção: soma das configs, cada uma com o próprio custo por iteração (teto de 1000 iterações)
+    per_inst_h = {i: sum(s_it[f"{i}/{c}"] for c in DEFAULT_CONFIGS) * PROTOCOL["trials"]
+                  * PROTOCOL["iters"] / 3600 for i in PROTOCOL["instances"]}
     seq_h = sum(per_inst_h.values())
     par_h = seq_h / max(1, min(args.workers, 4))
 
@@ -105,7 +105,7 @@ def main(argv=None) -> int:
         "projection_hours": {"per_instance_sequential": per_inst_h, "sequential": seq_h,
                              f"parallel_{min(args.workers, 4)}_ideal": par_h},
         "budget_h": args.budget_h, "within_budget": par_h <= args.budget_h,
-        "numba_speedup_eil51": (py_s_it / s_it["eil51"]) if py_s_it else None,
+        "numba_speedup_eil51": (py_s_it / s_it["eil51/mmas"]) if py_s_it else None,
         "python_s_per_iter_eil51": py_s_it,
         "acceptance": {"all_tours_valid": ok_valid, "eil51_min_len": eil51_min,
                        "eil51_not_below_426": ok_eil51},
@@ -113,13 +113,15 @@ def main(argv=None) -> int:
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "pilot_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
 
-    print("\n=== s/iteração (mmas, 1 processo) ===")
-    for i, v in s_it.items():
-        print(f"  {i:7s} {v*1000:8.1f} ms/it  → protocolo: {per_inst_h[i]:.2f} h sequencial")
+    print("\n=== s/iteração (1 processo) ===")
+    for k, v in s_it.items():
+        print(f"  {k:20s} {v*1000:8.1f} ms/it")
+    for i, h in per_inst_h.items():
+        print(f"  {i:7s} → protocolo: {h:.2f} h sequencial")
     print(f"  total sequencial {seq_h:.2f} h; com {min(args.workers, 4)} processos (ideal) {par_h:.2f} h; "
           f"orçamento {args.budget_h} h → {'OK' if par_h <= args.budget_h else 'ESTOURA'}")
     if py_s_it:
-        print(f"  Python puro eil51: {py_s_it*1000:.0f} ms/it → Numba {py_s_it/s_it['eil51']:.0f}× mais rápido")
+        print(f"  Python puro eil51: {py_s_it*1000:.0f} ms/it → Numba {py_s_it/s_it['eil51/mmas']:.0f}× mais rápido")
     print(f"\n=== aceite === tours válidos: {ok_valid}; menor comprimento eil51 = {eil51_min} "
           f"({'OK' if ok_eil51 else 'FALHA: abaixo de 426'})")
     return 0 if (ok_valid and ok_eil51) else 1

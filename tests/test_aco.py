@@ -1,5 +1,3 @@
-import pytest
-
 from src.aco import CONFIGS, run_trial
 from src.tsp import load_instance
 
@@ -26,11 +24,13 @@ def test_best_so_far_is_monotone():
     assert all(x >= y for x, y in zip(bs, bs[1:]))
 
 
-def test_greedy_levy_needs_team_implementation():
-    """Enquanto src/levy.py for stub, greedy_levy deve falhar com mensagem clara."""
+def test_greedy_levy_valid_and_reproducible():
     inst = load_instance("eil51")
-    with pytest.raises(NotImplementedError, match="equipe"):
-        run_trial(inst, CONFIGS["greedy_levy"], 1, seed=0)
+    r1 = run_trial(inst, CONFIGS["greedy_levy"], 15, seed=5)
+    r2 = run_trial(inst, CONFIGS["greedy_levy"], 15, seed=5)
+    assert r1["invalid_tours"] == 0
+    assert min(row[2] for row in r1["rows"]) >= 426
+    assert [row[1:3] for row in r1["rows"]] == [row[1:3] for row in r2["rows"]]
 
 
 def test_greedy_only_runs():

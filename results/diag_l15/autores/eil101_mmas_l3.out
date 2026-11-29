@@ -1,0 +1,238 @@
+
+ACO algorithms for the TSP, v1.03
+	 OPTIONS:
+  -t  --time with argument "0.000"
+  -r  --tries with argument "20"
+  -s  --tours with argument "125000"
+      --seed with argument "20210331"
+  -o  --optimum with argument "629"
+  -i  --tsplibfile with argument "/home/hugo/code/ant-colony-optimization-algorithm-with-epsilon-greedy-and-Levy-flight/data/tsplib/eil101.tsp"
+mmas_flag is set to 1, run MAX-MIN Ant System
+  -l  --localsearch with argument "3"
+  -m  --ants with argument "50"
+  -g  --nnants with argument "20"
+  -a  --alpha with argument "1.000000"
+  -b  --beta with argument "2.000000"
+  -e  --rho with argument "0.100000"
+	Note: q_0 is set to default 0
+	Note: number of elitist ants is set to default n
+	Note: number of ranks is set to default 0
+  -k  --nnls with argument "20"
+  -d  --dlb with argument "1"
+Non-option arguments:
+
+reading tsp-file /home/hugo/code/ant-colony-optimization-algorithm-with-epsilon-greedy-and-Levy-flight/data/tsplib/eil101.tsp ... 
+
+calculating distance matrix ..
+
+ .. done
+
+Parameter-settings: 
+
+max_tries               20
+max_tours               125000
+max_time                0.00
+seed                    20210331
+optimum                 629
+n_ants                  50
+nn_ants                 20
+alpha                   1.00
+beta                    2.00
+rho                     0.10
+q_0                     0.00
+elitist_ants            0
+ras_ranks               0
+ls_flag                 3
+nn_ls                   20
+dlb_flag                1
+as_flag                 0
+eas_flag                0
+ras_flag                0
+mmas_flag               1
+bwas_flag               0
+acs_flag                0
+levy_flag               0
+levy_threadhold         1.000000
+levy_ratio              1.000000
+contribution_ratio      0
+greedy_levy_flag        0
+greedy_epsilon          0.900000
+greedy_levy_threadhold  1.000000
+greedy_levy_ratio       1.000000
+
+allocate ants' memory ..
+
+ .. done
+Initialization took 0.0008020000 seconds
+best 632, iteration: 1, time 0.00
+best 631, iteration: 3, time 0.01
+best 629, iteration: 5, time 0.01
+
+ Best Solution in try 0 is 629
+ Best Solution was found after 5 iterations
+
+try 0, Best 629, found at iteration 5, found at time 0.012599
+best 635, iteration: 1, time 0.00
+best 629, iteration: 4, time 0.01
+
+ Best Solution in try 1 is 629
+ Best Solution was found after 4 iterations
+
+try 1, Best 629, found at iteration 4, found at time 0.009139
+best 640, iteration: 1, time 0.00
+best 633, iteration: 2, time 0.00
+best 629, iteration: 4, time 0.01
+
+ Best Solution in try 2 is 629
+ Best Solution was found after 4 iterations
+
+try 2, Best 629, found at iteration 4, found at time 0.009005
+best 638, iteration: 1, time 0.00
+best 633, iteration: 2, time 0.00
+best 632, iteration: 4, time 0.01
+best 631, iteration: 6, time 0.01
+best 630, iteration: 10, time 0.02
+best 629, iteration: 19, time 0.04
+
+ Best Solution in try 3 is 629
+ Best Solution was found after 19 iterations
+
+try 3, Best 629, found at iteration 19, found at time 0.041708
+best 633, iteration: 1, time 0.00
+best 630, iteration: 10, time 0.02
+best 629, iteration: 12, time 0.03
+
+ Best Solution in try 4 is 629
+ Best Solution was found after 12 iterations
+
+try 4, Best 629, found at iteration 12, found at time 0.026653
+best 637, iteration: 1, time 0.00
+best 630, iteration: 2, time 0.00
+best 629, iteration: 18, time 0.04
+
+ Best Solution in try 5 is 629
+ Best Solution was found after 18 iterations
+
+try 5, Best 629, found at iteration 18, found at time 0.039166
+best 639, iteration: 1, time 0.00
+best 630, iteration: 2, time 0.00
+best 629, iteration: 8, time 0.02
+
+ Best Solution in try 6 is 629
+ Best Solution was found after 8 iterations
+
+try 6, Best 629, found at iteration 8, found at time 0.018208
+best 638, iteration: 1, time 0.00
+best 633, iteration: 2, time 0.00
+best 632, iteration: 6, time 0.01
+best 630, iteration: 8, time 0.02
+best 629, iteration: 24, time 0.05
+
+ Best Solution in try 7 is 629
+ Best Solution was found after 24 iterations
+
+try 7, Best 629, found at iteration 24, found at time 0.052522
+best 635, iteration: 1, time 0.00
+best 632, iteration: 2, time 0.00
+best 631, iteration: 7, time 0.02
+best 630, iteration: 8, time 0.02
+best 629, iteration: 11, time 0.02
+
+ Best Solution in try 8 is 629
+ Best Solution was found after 11 iterations
+
+try 8, Best 629, found at iteration 11, found at time 0.024459
+best 632, iteration: 1, time 0.00
+best 631, iteration: 6, time 0.01
+best 630, iteration: 18, time 0.04
+best 629, iteration: 24, time 0.05
+
+ Best Solution in try 9 is 629
+ Best Solution was found after 24 iterations
+
+try 9, Best 629, found at iteration 24, found at time 0.051051
+best 638, iteration: 1, time 0.00
+best 636, iteration: 2, time 0.00
+best 633, iteration: 4, time 0.01
+best 631, iteration: 6, time 0.01
+best 629, iteration: 14, time 0.03
+
+ Best Solution in try 10 is 629
+ Best Solution was found after 14 iterations
+
+try 10, Best 629, found at iteration 14, found at time 0.031644
+best 636, iteration: 1, time 0.00
+best 630, iteration: 2, time 0.01
+best 629, iteration: 18, time 0.04
+
+ Best Solution in try 11 is 629
+ Best Solution was found after 18 iterations
+
+try 11, Best 629, found at iteration 18, found at time 0.044828
+best 630, iteration: 1, time 0.00
+best 629, iteration: 24, time 0.05
+
+ Best Solution in try 12 is 629
+ Best Solution was found after 24 iterations
+
+try 12, Best 629, found at iteration 24, found at time 0.053944
+best 639, iteration: 1, time 0.00
+best 634, iteration: 2, time 0.00
+best 630, iteration: 5, time 0.01
+best 629, iteration: 13, time 0.03
+
+ Best Solution in try 13 is 629
+ Best Solution was found after 13 iterations
+
+try 13, Best 629, found at iteration 13, found at time 0.027518
+best 630, iteration: 1, time 0.00
+best 629, iteration: 24, time 0.05
+
+ Best Solution in try 14 is 629
+ Best Solution was found after 24 iterations
+
+try 14, Best 629, found at iteration 24, found at time 0.049246
+best 637, iteration: 1, time 0.00
+best 632, iteration: 2, time 0.00
+best 631, iteration: 4, time 0.01
+best 630, iteration: 12, time 0.03
+best 629, iteration: 15, time 0.03
+
+ Best Solution in try 15 is 629
+ Best Solution was found after 15 iterations
+
+try 15, Best 629, found at iteration 15, found at time 0.032377
+best 632, iteration: 1, time 0.00
+best 630, iteration: 18, time 0.04
+best 629, iteration: 33, time 0.07
+
+ Best Solution in try 16 is 629
+ Best Solution was found after 33 iterations
+
+try 16, Best 629, found at iteration 33, found at time 0.068371
+best 640, iteration: 1, time 0.00
+best 631, iteration: 2, time 0.00
+best 630, iteration: 8, time 0.02
+best 629, iteration: 24, time 0.05
+
+ Best Solution in try 17 is 629
+ Best Solution was found after 24 iterations
+
+try 17, Best 629, found at iteration 24, found at time 0.050871
+best 638, iteration: 1, time 0.00
+best 631, iteration: 2, time 0.00
+best 629, iteration: 16, time 0.03
+
+ Best Solution in try 18 is 629
+ Best Solution was found after 16 iterations
+
+try 18, Best 629, found at iteration 16, found at time 0.034894
+best 633, iteration: 1, time 0.00
+best 629, iteration: 5, time 0.01
+
+ Best Solution in try 19 is 629
+ Best Solution was found after 5 iterations
+
+try 19, Best 629, found at iteration 5, found at time 0.011355
+ t_avgbest = 0.034478
+ t_avgtotal = 0.034551

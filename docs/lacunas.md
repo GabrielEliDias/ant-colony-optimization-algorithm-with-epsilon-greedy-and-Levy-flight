@@ -25,7 +25,7 @@ Resumo rápido (o que mais pesa no resultado):
 | L09–L13 | Detalhes do Max-Min (τmax/τmin, depósito, reinício, 3-opt) | Médio |
 | L02, L06, L07, L18, L19 | Condições, rótulos, unidades | Baixo, mas precisa declarar |
 | L24 | Texto diz "A maior ⇒ mais exploração"; as fórmulas dizem o contrário | Nenhum nos números; pesa na análise crítica |
-| L25–L27 | Diferenças achadas no código dos autores (A divide, depósito 2/L, τ0 com 2-opt) | **Muito** (L25) / Médio |
+| L25–L28 | Diferenças achadas no código dos autores (A divide, depósito 2/L, τ0 com 2-opt, sem τmax) | **Muito** (L25) / Médio |
 
 > **Atualização 2026-11-23:** o código dos autores foi consultado a pedido da equipe (bloco H).
 > Cada item que ele responde ganhou uma linha "**Código dos autores:**". Os status continuam
@@ -55,8 +55,8 @@ P3 código dos autores, P4 consequências e simulação, P5 implementação e te
 
 | ID | Lote | Status proposto | Ação para fechar | Responsável | Conferido por |
 |----|------|-----------------|------------------|-------------|---------------|
-| L01 | B | `DECIDIDO (fonte citada)`: usar `1 − P_now` | decidido com D1 (a); falta `levy_adjust()` e conferência | P2 / P5 | |
-| L02 | B | `DECIDIDO (equipe)`: condição `>` do código, sem limite em S | D2 decidido (`>`); falta `levy_adjust()` e conferência | P5 | |
+| L01 | B | `DECIDIDO (fonte citada)`: usar `1 − P_now` | decidido com D1 (a); `levy_adjust()` escrita pela IA a pedido da equipe; falta conferência | P2 / P5 | |
+| L02 | B | `DECIDIDO (equipe)`: condição `>` do código, sem limite em S | D2 decidido (`>`); implementado; falta conferência | P5 | |
 | L03 | A | `DECIDIDO (fonte citada)` | conferir `ants.c:633–676` | P1 | |
 | L04 | A | `DECIDIDO (fonte citada)`: sorteio novo ≡ reescala do código | conferir `ants.c:633–636` | P3 | |
 | L05 | B | `DECIDIDO (fonte citada)`: P_thr = 0 ⇒ sempre ligado | D3 decidido: `greedy_only` entra no protocolo; falta conferência | P2 / P4 | |
@@ -69,8 +69,8 @@ P3 código dos autores, P4 consequências e simulação, P5 implementação e te
 | L12 | A | `DECIDIDO (fonte citada)` | conferir `acotsp.c:304–318` | P3 | |
 | L13 | A + E | estrutura: `DECIDIDO (fonte citada)`; implementação própria: `LIMITAÇÃO` | conferir `acotsp.c:200–235` | P3 | |
 | L14 | A | `DECIDIDO (fonte citada)` (resolvida por L08 e L10) | — | P1 | |
-| L15 | A + E | definição: `DECIDIDO (fonte citada)`; diferença de ~100×: `LIMITAÇÃO` | diagnóstico com 2-opt; medir de novo após o lote C | P4 | |
-| L16 | C | `DECIDIDO (equipe) — ADAPTAÇÃO`: `--extend-to-bks 2500` | votar | P4 | |
+| L15 | A + E | definição: `DECIDIDO (fonte citada)`; diferença de ~100×: `LIMITAÇÃO` | diagnóstico feito em 2026-11-28 (ver L15): o código dos autores dá os nossos números, não os publicados; escrever a limitação no notebook | P4 | |
+| L16 | C | `DECIDIDO (equipe) — ADAPTAÇÃO`: `--extend-to-bks 2500` | votado em 2026-11-28: (b), teto 2500; implementado | P4 | |
 | L17 | E | `LIMITAÇÃO` | escrever no notebook | P4 | |
 | L18 | D | `DECLARADO` (desvio-padrão amostral) | — | — | |
 | L19 | D | `DECLARADO` (Error% × 100) | — | — | |
@@ -79,9 +79,10 @@ P3 código dos autores, P4 consequências e simulação, P5 implementação e te
 | L22 | D | `DECLARADO` (C × Python) | — | — | |
 | L23 | D | `DECLARADO` (justificar a escolha das instâncias) | — | — | |
 | L24 | D | `DECLARADO` (explicada pelo código, L25) | — | P2 | |
-| L25 | B | `DECIDIDO (equipe)`: recomendação (a), o A divide | D1 decidido (a); falta `levy_adjust()` e conferência | P3 / P4 / P5 | |
+| L25 | B | `DECIDIDO (equipe)`: recomendação (a), o A divide | D1 decidido (a); implementado; falta conferência | P3 / P4 / P5 | |
 | L26 | C | `DECIDIDO (equipe) — ADAPTAÇÃO`: alinhar (2/L) | D4 decidido e implementado em `src/aco.py`; falta conferência | IA | |
 | L27 | C | `DECIDIDO (equipe) — ADAPTAÇÃO`: alinhar (2-opt no τ0) | D4 decidido e implementado em `src/aco.py`; falta conferência | IA | |
+| L28 | C | `DECIDIDO (equipe) — ADAPTAÇÃO`: sem limite superior, como no código | decidido em 2026-11-28 e implementado; falta conferência | IA | |
 | Bloco D | D | `DECLARADO` → análise crítica | — | — | |
 | Scripts ausentes (H) | E | `LIMITAÇÃO` | escrever no notebook | P3 | |
 
@@ -316,8 +317,48 @@ vêm dessas duas fontes **de memória**; precisam ser conferidas (ver bloco E).
   É a mesma definição que a nossa. Logo, a hipótese (1) acima está **descartada**, e a diferença
   de ~100× continua sem explicação. Sobram as opções de execução (os scripts não estão no
   repositório) e diferenças de implementação (3-opt, L26, L27).
+- **Diagnóstico (2026-11-28).** Três rodadas, todas com 20 trials, parada no ótimo ou em 2500
+  iterações, mesmos parâmetros do artigo:
+  1. nosso protocolo com 3-opt (`results/<inst>/`), depois de alinhar L26, L27 e L28;
+  2. as mesmas configs com 2-opt (`results/diag_l15/`);
+  3. o **código dos autores** compilado do commit citado, com 3-opt, 2-opt e sem busca local
+     (`scripts/diag_l15_autores.sh`, saída em `results/diag_l15/autores/`).
 
-### L16 — A Tab. 4 não tem teto de 1000 iterações · ABERTO
+  Mediana das iterações até o ótimo (entre parênteses, quantos dos 20 trials chegaram ao ótimo
+  até 2500 iterações, quando não foram todos):
+
+  | Instância | Config | Nosso, 3-opt | Autores, 3-opt | Nosso, 2-opt | Autores, 2-opt | Autores, sem busca local | Tab. 4 (mediana) |
+  |---|---|---|---|---|---|---|---|
+  | eil51 | mmas | 1 | 1 | 44,5 | 31 | (7/20) | — |
+  | eil51 | greedy_levy | 1 | 1 | 307,5 | 15 | (0/20) | 139 |
+  | eil101 | mmas | 15,5 | 15,5 | 93,5 | 61 | (2/20) | — |
+  | eil101 | greedy_levy | 4 | 4 | 46,5 | 129 | (0/20) | 914 |
+  | ch150 | mmas | 14,5 | 15 | 69 | 59,5 | (0/20) | — |
+  | ch150 | greedy_levy | 3 | 2,5 | 1375,5 (13/20) | 398,5 | (0/20) | 823,5 |
+
+- **Conclusões.**
+  - Com 3-opt, o nosso código e o dos autores dão a mesma distribuição de iterações (Mann-Whitney
+    bilateral, 20 × 20: p entre 0,55 e 0,91 em cinco dos seis pares; p = 0,044 em eil51/mmas, onde
+    as duas medianas são 1). A replicação do código está correta.
+  - **O código publicado, com os parâmetros publicados, não gera os números da Tab. 4.** Ele chega
+    ao ótimo em 1 a 15 iterações, e não em centenas.
+  - Nenhuma variante da busca local reproduz a Tab. 4. Com 2-opt as iterações sobem para centenas,
+    mas o greedy–Lévy fica pior que o Max-Min nas duas implementações, ao contrário do artigo.
+    Sem busca local, quase nenhum trial chega ao ótimo em 2500 iterações. E nenhuma delas tem o
+    piso estreito da Tab. 4 (eil51 entre 121 e 142 em 14 dos 20 trials).
+  - Contagens alternativas também não batem. No momento em que o ótimo aparece, os tours
+    construídos dão médias de 75 / 198 / 170 (eil51 / eil101 / ch150) contra 226 / 814 / 895 na
+    Tab. 4, e os movimentos do 3-opt dão milhares. O programa publicado não tem contador de
+    iterações do 3-opt (`ls.c`), então a frase da p. 6 não se traduz em nada que dê para medir.
+  - O que sobra são explicações que não dá para verificar: outra versão do código, opções de
+    execução diferentes (os scripts não estão no repositório) ou outra forma de contar.
+- **Status proposto.** `LIMITAÇÃO`: a coluna "iterações até o ótimo" da Tab. 4 não é reproduzível
+  nem com o código dos autores. Os comprimentos (Tab. 5–6) continuam comparáveis, e o nosso
+  greedy–Lévy chega ao ótimo em todos os trials.
+- **Achado lateral.** Com 3-opt, `greedy_only` e `greedy_levy` ficam praticamente iguais: o ganho
+  sobre o Max-Min vem do ε. Com 2-opt, o Lévy piora o resultado.
+
+### L16 — A Tab. 4 não tem teto de 1000 iterações · DECIDIDO (equipe) — ADAPTAÇÃO
 - **Trecho.** Título da Tab. 4: "Iterations … to achieve the best-known solution"; rodapé: "bold
   … within 1000 iterations". Mas há valores > 1000 (ch150: 2079; eil101: 1531).
 - **Verificação feita (trial a trial).** Os trials da Tab. 4 com valor ≤ 1000 são exatamente os
@@ -331,7 +372,8 @@ vêm dessas duas fontes **de memória**; precisam ser conferidas (ver bloco E).
 - **Opções.** (a) parar em 1000 (protocolo atual) e reportar, para a Tab. 4, quantos trials chegam
   ao ótimo em ≤ 1000 e as iterações desses; (b) continuar até o ótimo com um teto (ex.: 2500,
   acima do maior valor publicado, 2079) e gravar a melhor solução em 1000 de passagem.
-- **Escolha provisória.** (a) agora; decidir (b) depois do piloto, conforme o orçamento.
+- **Decisão (2026-11-28).** (b), com teto de 2500 iterações.
+- **Escolha provisória (anterior).** (a) agora; decidir (b) depois do piloto, conforme o orçamento.
   `ADAPTAÇÃO` se ficar em (a): a média da Tab. 4 não é comparável diretamente para eil101 e ch150.
 - **Impacto.** Alto: define o critério de parada e o custo total.
 - **Piloto.** O protocolo inteiro foi projetado em ~0,2 h com 4 processos (ver `docs/uso_ia.md`,
@@ -427,18 +469,19 @@ de `ADAPTAÇÃO` para `FONTE CITADA (…)`, com o link e a linha de código.
 
 | ID | Implementação |
 |----|---------------|
-| L01, L02, L05 | `src/levy.py::levy_adjust`: **stub; a equipe escreve**, seguindo D1 (a) e D2 (`>`), que estão na docstring |
+| L01, L02, L05 | `src/levy.py::levy_adjust`: D1 (a) e D2 (`>`). Corpo escrito pela IA a pedido da equipe (2026-11-28); testes em `tests/test_levy.py` |
 | L05 (D3) | `greedy_only` está em `DEFAULT_CONFIGS` de `scripts/run_experiment.py` |
 | L04 | `Config.reuse_pnow` (padrão `False` = sorteio novo), `src/aco.py::_select_next` |
 | L06 | `Config.levy` (flag); com `False`, `P_new = P_now` (`_levy_off`) |
 | L07 | `_select_next`: ordenação por inserção estável (empate → vizinho mais próximo) + inversa da CDF |
 | L08 | `Config.nn_ants = 20`; fallback = melhor não visitado por τ^α·η^β (`_construct`) |
-| L09 | `τmax = 1/(ρ·L_best)`, `τmin = τmax/(2n)`, recalculados quando a melhor melhora (`run_trial`) |
+| L09 | `τmax = 1/(ρ·L_best)`, `τmin = τmax/(2n)`, recalculados quando a melhor melhora (`run_trial`). τmax só serve para o valor inicial e o reinício; não há corte superior (L28) |
+| L28 | `np.maximum(tau, trail_min)` em `run_trial`, no lugar de `np.clip(tau, trail_min, trail_max)` |
 | L10 | `τ0 = τmax = 1/(ρ·L_nn)`, tour NN a partir de cidade sorteada **+ 2-opt** (`local_search(..., use_3opt=False)`), como no código dos autores (L27) |
 | L11 | `_u_gb`: melhor da iteração, e a cada `u_gb` iterações a melhor-desde-o-reinício (25→5→3→2→1); com `u_gb = 1` e > 50 iterações sem melhorar, a melhor até agora; quantidade depositada 2/L, como no código dos autores (L26) |
 | L12 | a cada 100 iterações, fator λ (λ = 0,05) < 1,00001 **e** > 250 iterações sem melhorar a melhor-desde-o-reinício → `τ = τmax` |
 | L13 | `src/localsearch.py`: 3-opt **próprio** (não é cópia do `three_opt_first` do ACOTSP): 7 reconexões, ganho exato, cortes podados pela lista de 20 vizinhos com critério de ganho parcial positivo, primeira melhoria, don't-look bits, todas as formigas. `ADAPTAÇÃO` |
-| L15 | 1 iteração = 1 ciclo da colônia; CSV grava também `tours_built` e `ls_moves` acumulados |
+| L15 | 1 iteração = 1 ciclo da colônia; CSV grava também `tours_built` e `ls_moves` acumulados. Diagnóstico: configs `*_2opt` em `CONFIGS` (resultados em `results/diag_l15/`) e `scripts/diag_l15_autores.sh` (código dos autores, saída em `results/diag_l15/autores/`) |
 | L16 | `--iters` (parada) e `--extend-to-bks` (continuar até o ótimo) em `scripts/run_experiment.py` |
 | L19 | a calcular no notebook como `100·(média − ótimo)/ótimo` |
 | L21 | `trial_seed()` em `scripts/run_experiment.py`: `SeedSequence([20210331, crc32(instância), trial])` |
@@ -504,9 +547,53 @@ diferentes dos usados no artigo (0,9 / 0 / 0,4).
   solução melhor.
 - **Decisão (2026-11-28, D4).** (b) 2-opt no tour NN, implementado em `src/aco.py::run_trial`. Falta a conferência da equipe.
 
+### L28 — Com busca local, o código dos autores não aplica τmax · ABERTO
+- **Trecho.** O artigo não fala de limites do feromônio além de citar o MMAS. No código dos autores,
+  com busca local, a evaporação só atinge os arcos das listas de vizinhos e só corta por baixo
+  (`ants.c:714–737`, `mmas_evaporation_nn_list`). `check_pheromone_trail_limits` só roda sem busca
+  local (`acotsp.c:540–544`), e o comentário de `mmas_update` diz que não é preciso manter o
+  limite superior (`acotsp.c:409–410`). O nosso cortava nos dois limites.
+- **Consequência.** Com o depósito de 2/L (L26), uma aresta reforçada em toda iteração converge
+  para 2/(ρL) = 2·τmax. Com o corte em τmax, a razão entre o máximo e o mínimo era 2n; sem ele,
+  chega a cerca de 4n.
+- **Opções.** (a) manter os dois cortes; (b) tirar só o corte superior; (c) replicar também a
+  evaporação restrita às listas de vizinhos.
+- **Decisão (2026-11-28).** (b). A evaporação só nas listas de vizinhos fica de fora: ela muda
+  apenas os arcos fora da lista, que só entram no fallback (todos os 20 vizinhos já visitados).
+  `ADAPTAÇÃO`.
+- **Impacto.** Médio na convergência; igual nas três configurações.
+
 ### Confirmações (o código bate com o que já está implementado)
 L01 (forma da Eq. 6), L03 (altera o número sorteado), L04 (equivalente a sorteio novo), L05 (limiar
 0 ⇒ sempre ligado), L08 (lista de 20 vizinhos + fallback), L09 (τmin = τmax/2n), L11 (cronograma
 u_gb), L12 (reinício), L13 (3-opt em todas as formigas, nn_ls = 20, DLB), L15 (iteração = ciclo da
 colônia). Os valores "ACOTSP" que vieram da memória do modelo (bloco G) foram **conferidos** e estão
 corretos.
+
+### Pré-conferência pela IA (2026-11-28)
+
+Feita no clone local do repositório dos autores, no commit `5c5eb41` (o mesmo citado acima). Não
+substitui a conferência da equipe: a coluna "Conferido por" do painel continua em branco.
+
+| Item | Linhas | Resultado |
+|---|---|---|
+| L03, L04, L07 | `ants.c:543–700` | Bate. Reescala `(rnd − ε)/(1 − ε)`, fórmula com `1/dGreedyLevyRatio` (l. 656), ordenação estável (bolha com `<`), roleta sobre a lista ordenada |
+| L08 | `ants.c:578–590, 624–627, 434–460` | Bate. 20 vizinhos; se todos visitados, a melhor cidade não visitada por τ·η |
+| L09 | `acotsp.c:181–184, 275–283` | Bate. τmax = 1/(ρ·L), τmin = τmax/(2n), recalculados quando a melhor melhora |
+| L11 | `acotsp.c:400–444` | Bate, inclusive `u_gb == 1` e mais de 50 iterações sem melhorar ⇒ melhor até agora |
+| L12 | `acotsp.c:304–318`, `acotsp.c:162`, `InOut.c:488` | Bate. A cada 100 iterações, λ = 0,05, fator < 1,00001 e mais de 250 iterações sem melhorar ⇒ τ = τmax |
+| L13 | `acotsp.c:200–235`, `InOut.c:444`, `ls.c:67` | Bate a estrutura: 3-opt em todas as formigas, nn_ls = 20, don't-look bits, cidades em ordem aleatória (`ls.c:553`; o nosso em `src/localsearch.py:173`). O código do 3-opt é nosso (continua `LIMITAÇÃO`) |
+| L26 | `ants.c:314` | Bate. 2/L |
+| L27 | `ants.c:1022–1024` | Bate. 2-opt no tour NN quando há busca local |
+| L28 | `ants.c:714–737`, `acotsp.c:540–544` | Divergência nova; ver L28 |
+
+Diferenças que ficam só declaradas, porque têm probabilidade zero ou quase zero:
+- teste ε com `rnd < ε` no código e `p ≤ ε` no nosso;
+- roleta com `partial_sum > rnd` no código e `acc ≥ alvo` no nosso;
+- se o arredondamento esgota a lista, o código escolhe o argmax e o nosso o último candidato;
+- `node_branching` (`InOut.c:542`) calcula mínimo e máximo a partir do 2º vizinho; o nosso, a partir do 1º.
+
+Observação para o notebook: os valores padrão do ACOTSP com busca local são 25 formigas e ρ = 0,2
+para o MMAS (`InOut.c:446–457`). O artigo diz m = 50 e ρ = 0,1 (p. 5), e é o que usamos. Como os
+scripts de execução não existem, não dá para saber se os autores passaram esses valores na linha
+de comando.

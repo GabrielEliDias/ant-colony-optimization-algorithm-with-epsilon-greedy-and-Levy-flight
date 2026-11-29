@@ -1,7 +1,7 @@
-"""Ajuste de Lévy do greedy–Lévy ACO — **escrito pela equipe**.
+"""Ajuste de Lévy do greedy–Lévy ACO (Alg. 1, linhas 8–12).
 
-Este arquivo fica separado de `aco.py` para que a autoria fique explícita na declaração de uso
-de IA: a IA gerou só esta docstring e o stub; o corpo de `levy_adjust` é da equipe.
+Autoria: a equipe pediu (2026-11-28) que a IA escrevesse também o corpo de `levy_adjust`,
+seguindo as decisões D1 e D2 de docs/decisao_levy.md. Está declarado em docs/uso_ia.md.
 """
 
 
@@ -48,7 +48,7 @@ def levy_adjust(p_now, p_levy, A, p_threshold):
         `p_now` sem alteração.
       * L05: com P_thr = 0 o Lévy fica sempre ligado. L06: quem desliga é a flag `Config.levy`.
 
-    Testes que a implementação deve passar (tests/test_levy.py, a escrever pela equipe), com
+    Testes (tests/test_levy.py), com
     A = 0,4 e P_thr = 0 (valores da seção 3 de docs/decisao_levy.md):
       * (p_now, p_levy) = (0,6; 0,5) → 0,5;  (0,6; 0,9) → 0,9;  (0,6; 0,1) → 0,1;  (0,2; 0,1) → −0,8;
       * com P_thr = 0,3 e p_levy = 0,2, devolve p_now sem alteração.
@@ -56,6 +56,7 @@ def levy_adjust(p_now, p_levy, A, p_threshold):
     Restrição técnica: o corpo precisa ser aceito pelo Numba em modo nopython (só aritmética e
     `if`; nada de listas, dicts, prints formatados ou chamadas a bibliotecas).
     """
-    raise NotImplementedError(
-        "levy_adjust() é escrita pela equipe — ver docstring e docs/lacunas.md (L01, L02, L05, L06)."
-    )
+    if p_levy > p_threshold:                                     # D2: condição estrita
+        k = (1.0 - p_levy) / (A * (1.0 - p_threshold))           # D1 (a): o A divide
+        return 1.0 - k * (1.0 - p_now)                           # L01: (1 − P_now)
+    return p_now
