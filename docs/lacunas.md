@@ -15,18 +15,18 @@ O status começa como `ABERTO`; vira `DECIDIDO (equipe)` quando a equipe aprovar
 
 Resumo rápido (o que mais pesa no resultado):
 
-| ID | Tema | Pesa no resultado? |
-|----|------|--------------------|
-| L01+L04 | `P_now`: reaproveitado do teste ε ou sorteio novo? (decide se Alg. 1 l.9 ≠ Eq. 6 importa) | **Muito** |
-| L03 | Eq. 7 (altera cada P_ij) × Alg. 1 (altera o número sorteado) | **Muito** |
-| L05 | `P_threshold = 0` liga ou desliga o Lévy? | **Muito** |
-| L16 | Tab. 4 não tem teto de 1000 iterações (prova numérica abaixo) | **Muito** (critério de parada) |
-| L17 | Não há resultado publicado de Max-Min para eil51/eil101 | **Muito** (o que comparar) |
-| L15 | O que conta como "iteração" | Muito (métrica da Tab. 4) |
-| L09–L13 | Detalhes do Max-Min (τmax/τmin, depósito, reinício, 3-opt) | Médio |
-| L02, L06, L07, L18, L19 | Condições, rótulos, unidades | Baixo, mas precisa declarar |
-| L24 | Texto diz "A maior ⇒ mais exploração"; as fórmulas dizem o contrário | Nenhum nos números; pesa na análise crítica |
-| L25–L28 | Diferenças achadas no código dos autores (A divide, depósito 2/L, τ0 com 2-opt, sem τmax) | **Muito** (L25) / Médio |
+| ID                      | Tema                                                                                           | Pesa no resultado?                             |
+| ----------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------- |
+| L01+L04                 | `P_now`: reaproveitado do teste ε ou sorteio novo? (decide se Alg. 1 l.9 ≠ Eq. 6 importa)  | **Muito**                                |
+| L03                     | Eq. 7 (altera cada P_ij) × Alg. 1 (altera o número sorteado)                                 | **Muito**                                |
+| L05                     | `P_threshold = 0` liga ou desliga o Lévy?                                                   | **Muito**                                |
+| L16                     | Tab. 4 não tem teto de 1000 iterações (prova numérica abaixo)                              | **Muito** (critério de parada)          |
+| L17                     | Não há resultado publicado de Max-Min para eil51/eil101                                      | **Muito** (o que comparar)               |
+| L15                     | O que conta como "iteração"                                                                  | Muito (métrica da Tab. 4)                     |
+| L09–L13                | Detalhes do Max-Min (τmax/τmin, depósito, reinício, 3-opt)                                 | Médio                                         |
+| L02, L06, L07, L18, L19 | Condições, rótulos, unidades                                                                | Baixo, mas precisa declarar                    |
+| L24                     | Texto diz "A maior ⇒ mais exploração"; as fórmulas dizem o contrário                      | Nenhum nos números; pesa na análise crítica |
+| L25–L28                | Diferenças achadas no código dos autores (A divide, depósito 2/L, τ0 com 2-opt, sem τmax) | **Muito** (L25) / Médio                 |
 
 > **Atualização 2026-11-23:** o código dos autores foi consultado a pedido da equipe (bloco H).
 > Cada item que ele responde ganhou uma linha "**Código dos autores:**". Os status continuam
@@ -40,12 +40,12 @@ justificativa (artigo, código dos autores ou adaptação nossa); (3) onde está
 
 **Status finais:**
 
-| Status | Significa |
-|---|---|
-| `DECIDIDO (fonte citada)` | o código dos autores responde, e o nosso faz igual |
-| `DECIDIDO (equipe) — ADAPTAÇÃO` | o grupo escolheu, com justificativa |
-| `DECLARADO` | não precisa de decisão; só precisa aparecer no notebook |
-| `LIMITAÇÃO` | não dá para resolver; vira a seção "Limitações" do notebook |
+| Status                               | Significa                                                         |
+| ------------------------------------ | ----------------------------------------------------------------- |
+| `DECIDIDO (fonte citada)`          | o código dos autores responde, e o nosso faz igual               |
+| `DECIDIDO (equipe) — ADAPTAÇÃO` | o grupo escolheu, com justificativa                               |
+| `DECLARADO`                        | não precisa de decisão; só precisa aparecer no notebook        |
+| `LIMITAÇÃO`                      | não dá para resolver; vira a seção "Limitações" do notebook |
 
 **Lotes, em ordem:** **A** conferir no código dos autores (sem reunião) → **B** reunião do Lévy
 (`docs/decisao_levy.md`) → **C** votação rápida + implementação pela IA → **D** declarar →
@@ -59,38 +59,38 @@ coisa: o nome de quem conferiu o item, preenchido pela equipe. Como só Hugo e G
 trabalham no repositório, a conferência contra o código dos autores tende a ficar com eles. O que
 cada um estuda para a defesa está em `docs/guia_de_estudo.md`.
 
-| ID | Lote | Status proposto | Ação para fechar | Explica na apresentação | Conferido por |
-|----|------|-----------------|------------------|-------------|---------------|
-| L01 | B | `DECIDIDO (fonte citada)`: usar `1 − P_now` | decidido com D1 (a); `levy_adjust()` escrita pela IA a pedido da equipe; falta conferência | João | |
-| L02 | B | `DECIDIDO (equipe)`: condição `>` do código, sem limite em S | D2 decidido (`>`); implementado; falta conferência | João | |
-| L03 | A | `DECIDIDO (fonte citada)` | conferir `ants.c:633–676` | João | |
-| L04 | A | `DECIDIDO (fonte citada)`: sorteio novo ≡ reescala do código | conferir `ants.c:633–636` | Hugo | |
-| L05 | B | `DECIDIDO (fonte citada)`: P_thr = 0 ⇒ sempre ligado | D3 decidido: `greedy_only` entra no protocolo; falta conferência | João | |
-| L06 | A | `DECIDIDO (equipe) — ADAPTAÇÃO`: desligar pela flag | só confirmar | João | |
-| L07 | A | `DECIDIDO (fonte citada)` | conferir a ordenação e a roleta em `ants.c` | João | |
-| L08 | A | `DECIDIDO (fonte citada)` | conferir `ants.c:578–627` | Hugo | |
-| L09 | A | `DECIDIDO (fonte citada)` | conferir `acotsp.c:183, 276–277` | Gabriel | |
-| L10 | C | ver L27 | implementado com L27; falta conferência | Gabriel | |
-| L11 | A + C | cronograma: `DECIDIDO (fonte citada)`; quantidade: ver L26 | conferir `acotsp.c:416–443`; 2/L implementado (L26) | Gabriel | |
-| L12 | A | `DECIDIDO (fonte citada)` | conferir `acotsp.c:304–318` | Gabriel | |
-| L13 | A + E | estrutura: `DECIDIDO (fonte citada)`; implementação própria: `LIMITAÇÃO` | conferir `acotsp.c:200–235` | Gabriel | |
-| L14 | A | `DECIDIDO (fonte citada)` (resolvida por L08 e L10) | — | Gabriel | |
-| L15 | A + E | definição: `DECIDIDO (fonte citada)`; diferença de ~100×: `LIMITAÇÃO` | diagnóstico feito em 2026-11-28 (ver L15): o código dos autores dá os nossos números, não os publicados; limitação escrita no notebook (seções 11 e 14) | Anthony | |
-| L16 | C | `DECIDIDO (equipe) — ADAPTAÇÃO`: `--extend-to-bks 2500` | votado em 2026-11-28: (b), teto 2500; implementado | Anthony | |
-| L17 | E | `LIMITAÇÃO` | escrita no notebook (seções 10.3 e 14) | Anthony | |
-| L18 | D | `DECLARADO` (desvio-padrão amostral) | — | Anthony | |
-| L19 | D | `DECLARADO` (Error% × 100) | — | Anthony | |
-| L20 | D | `DECLARADO` (régua de variação entre rodadas) | — | Anthony | |
-| L21 | D | `DECLARADO` (sementes fixas) | — | Gabriel | |
-| L22 | D | `DECLARADO` (C × Python) | — | Gabriel | |
-| L23 | D | `DECLARADO` (justificar a escolha das instâncias) | — | Lucas | |
-| L24 | D | `DECLARADO` (explicada pelo código, L25) | — | João | |
-| L25 | B | `DECIDIDO (equipe)`: recomendação (a), o A divide | D1 decidido (a); implementado; falta conferência | João | |
-| L26 | C | `DECIDIDO (equipe) — ADAPTAÇÃO`: alinhar (2/L) | D4 decidido e implementado em `src/aco.py`; falta conferência | Gabriel | |
-| L27 | C | `DECIDIDO (equipe) — ADAPTAÇÃO`: alinhar (2-opt no τ0) | D4 decidido e implementado em `src/aco.py`; falta conferência | Gabriel | |
-| L28 | C | `DECIDIDO (equipe) — ADAPTAÇÃO`: sem limite superior, como no código | decidido em 2026-11-28 e implementado; falta conferência | Gabriel | |
-| Bloco D | D | `DECLARADO` → análise crítica | — | Anthony (análise crítica, seção 13) | |
-| Scripts ausentes (H) | E | `LIMITAÇÃO` | escrita no notebook (seções 11 e 13) | Gabriel | |
+| ID                   | Lote  | Status proposto                                                                   | Ação para fechar                                                                                                                                               | Explica na apresentação               | Conferido por |
+| -------------------- | ----- | --------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- | ------------- |
+| L01                  | B     | `DECIDIDO (fonte citada)`: usar `1 − P_now`                                  | decidido com D1 (a); `levy_adjust()` escrita pela IA a pedido da equipe; falta conferência                                                                    | João                                   | Gabriel       |
+| L02                  | B     | `DECIDIDO (equipe)`: condição `>` do código, sem limite em S               | D2 decidido (`>`); implementado; falta conferência                                                                                                            | João                                   | Gabriel       |
+| L03                  | A     | `DECIDIDO (fonte citada)`                                                       | conferir `ants.c:633–676`                                                                                                                                     | João                                   | Hugo          |
+| L04                  | A     | `DECIDIDO (fonte citada)`: sorteio novo ≡ reescala do código                  | conferir `ants.c:633–636`                                                                                                                                     | Hugo                                    | Gabriel       |
+| L05                  | B     | `DECIDIDO (fonte citada)`: P_thr = 0 ⇒ sempre ligado                           | D3 decidido: `greedy_only` entra no protocolo; falta conferência                                                                                              | João                                   | Hugo          |
+| L06                  | A     | `DECIDIDO (equipe) — ADAPTAÇÃO`: desligar pela flag                          | só confirmar                                                                                                                                                    | João                                   | Hugo          |
+| L07                  | A     | `DECIDIDO (fonte citada)`                                                       | conferir a ordenação e a roleta em `ants.c`                                                                                                                  | João                                   | Gabriel       |
+| L08                  | A     | `DECIDIDO (fonte citada)`                                                       | conferir `ants.c:578–627`                                                                                                                                     | Hugo                                    | Gabriel       |
+| L09                  | A     | `DECIDIDO (fonte citada)`                                                       | conferir `acotsp.c:183, 276–277`                                                                                                                              | Gabriel                                 | Hugo          |
+| L10                  | C     | ver L27                                                                           | implementado com L27; falta conferência                                                                                                                         | Gabriel                                 | Anthony       |
+| L11                  | A + C | cronograma: `DECIDIDO (fonte citada)`; quantidade: ver L26                      | conferir `acotsp.c:416–443`; 2/L implementado (L26)                                                                                                           | Gabriel                                 | João         |
+| L12                  | A     | `DECIDIDO (fonte citada)`                                                       | conferir `acotsp.c:304–318`                                                                                                                                   | Gabriel                                 | Hugo          |
+| L13                  | A + E | estrutura: `DECIDIDO (fonte citada)`; implementação própria: `LIMITAÇÃO` | conferir `acotsp.c:200–235`                                                                                                                                   | Gabriel                                 | Hugo          |
+| L14                  | A     | `DECIDIDO (fonte citada)` (resolvida por L08 e L10)                             | —                                                                                                                                                               | Gabriel                                 | Hugo          |
+| L15                  | A + E | definição: `DECIDIDO (fonte citada)`; diferença de ~100×: `LIMITAÇÃO`   | diagnóstico feito em 2026-11-28 (ver L15): o código dos autores dá os nossos números, não os publicados; limitação escrita no notebook (seções 11 e 14) | Anthony                                 |               |
+| L16                  | C     | `DECIDIDO (equipe) — ADAPTAÇÃO`: `--extend-to-bks 2500`                    | votado em 2026-11-28: (b), teto 2500; implementado                                                                                                               | Anthony                                 |               |
+| L17                  | E     | `LIMITAÇÃO`                                                                   | escrita no notebook (seções 10.3 e 14)                                                                                                                         | Anthony                                 |               |
+| L18                  | D     | `DECLARADO` (desvio-padrão amostral)                                           | —                                                                                                                                                               | Anthony                                 |               |
+| L19                  | D     | `DECLARADO` (Error% × 100)                                                     | —                                                                                                                                                               | Anthony                                 |               |
+| L20                  | D     | `DECLARADO` (régua de variação entre rodadas)                                | —                                                                                                                                                               | Anthony                                 |               |
+| L21                  | D     | `DECLARADO` (sementes fixas)                                                    | —                                                                                                                                                               | Gabriel                                 |               |
+| L22                  | D     | `DECLARADO` (C × Python)                                                       | —                                                                                                                                                               | Gabriel                                 |               |
+| L23                  | D     | `DECLARADO` (justificar a escolha das instâncias)                              | —                                                                                                                                                               | Lucas                                   |               |
+| L24                  | D     | `DECLARADO` (explicada pelo código, L25)                                       | —                                                                                                                                                               | João                                   |               |
+| L25                  | B     | `DECIDIDO (equipe)`: recomendação (a), o A divide                             | D1 decidido (a); implementado; falta conferência                                                                                                                | João                                   |               |
+| L26                  | C     | `DECIDIDO (equipe) — ADAPTAÇÃO`: alinhar (2/L)                               | D4 decidido e implementado em `src/aco.py`; falta conferência                                                                                                 | Gabriel                                 |               |
+| L27                  | C     | `DECIDIDO (equipe) — ADAPTAÇÃO`: alinhar (2-opt no τ0)                      | D4 decidido e implementado em `src/aco.py`; falta conferência                                                                                                 | Gabriel                                 |               |
+| L28                  | C     | `DECIDIDO (equipe) — ADAPTAÇÃO`: sem limite superior, como no código        | decidido em 2026-11-28 e implementado; falta conferência                                                                                                        | Gabriel                                 |               |
+| Bloco D              | D     | `DECLARADO` → análise crítica                                                | —                                                                                                                                                               | Anthony (análise crítica, seção 13) |               |
+| Scripts ausentes (H) | E     | `LIMITAÇÃO`                                                                   | escrita no notebook (seções 11 e 13)                                                                                                                           | Gabriel                                 |               |
 
 Ao fechar um item, troque também o status no cabeçalho dele (ex.: `### L12 — … · DECIDIDO (fonte citada)`).
 
@@ -108,7 +108,8 @@ Fórmulas como aparecem no artigo (p. 4–5):
 
 Abaixo, `k = A · (1 − P_levy)/(1 − P_thr)`. Com os parâmetros do artigo (A = 0,4; P_thr = 0), `k ∈ (0; 0,4]`.
 
-### L01 — Alg. 1 l. 9 usa `P_now`; Eq. 6 usa `(1 − P_now)` · ABERTO
+### L01 — Alg. 1 l. 9 usa `P_now`; Eq. 6 usa `(1 − P_now)` · `DECIDIDO (equipe)`
+
 - **Trecho.** Eq. 6: "… × (1 − Pnow)"; Alg. 1 l. 9: "… ∗ Pnow".
 - **Opções.** (a) seguir a Eq. 6; (b) seguir o Alg. 1.
 - **Análise.** Se `P_now` for um uniforme **novo** em (0,1), `P_now` e `1 − P_now` têm a mesma
@@ -124,7 +125,8 @@ Abaixo, `k = A · (1 − P_levy)/(1 − P_thr)`. Com os parâmetros do artigo (A
 - **Código dos autores:** usa `(1 − rnd)`, a forma da **Eq. 6** (`ants.c:656`). Mas o A entra
   como `1/A` (ver L25).
 
-### L02 — Condição da Eq. 4 (`S_new ≥ 1`) × condição da Eq. 6 (`P_levy ≥ P_thr`) · ABERTO
+### L02 — Condição da Eq. 4 (`S_new ≥ 1`) × condição da Eq. 6 (`P_levy ≥ P_thr`) ·`DECIDIDO (equipe)`
+
 - **Trecho.** A Eq. 6 é dita "derivada combinando (4) e (5)", mas troca a condição.
 - **Análise.** Combinando de fato (4)+(5), o Lévy atua quando `k ≤ 1`, isto é,
   `P_levy ≥ 1 − (1 − P_thr)/A`. Com A = 0,4 e P_thr = 0, `k ≤ 0,4 < 1` sempre, e a condição da
@@ -136,7 +138,8 @@ Abaixo, `k = A · (1 − P_levy)/(1 − P_thr)`. Com os parâmetros do artigo (A
   limite** `S_new ≥ 1`. `P_new` pode ficar negativo; nesse caso a roleta escolhe o 1º candidato
   da lista ordenada (`ants.c:654–676`). Com A = 0,4 isso acontece em ~23% dos passos de Lévy (L25).
 
-### L03 — Eq. 7 altera cada `P_ij`; Alg. 1 / Eq. 6 alteram o número sorteado · ABERTO
+### L03 — Eq. 7 altera cada `P_ij`; Alg. 1 / Eq. 6 alteram o número sorteado ·`DECIDIDO (equipe)`
+
 - **Trecho.** Eq. 7 aplica a transformação a cada probabilidade de candidato. Alg. 1 aplica a
   transformação a `P_now` e depois "seleciona usando P_new na lista de candidatos".
 - **Análise.** Na Eq. 7 os valores transformados não somam 1 (somam `N − k(N − 1)` para N
@@ -151,7 +154,8 @@ Abaixo, `k = A · (1 − P_levy)/(1 − P_thr)`. Com os parâmetros do artigo (A
 - **Código dos autores:** confirma (a). O código altera o número sorteado e usa a roleta sobre a
   lista ordenada; não altera as probabilidades dos candidatos. A Eq. 7 não descreve o código.
 
-### L04 — Papéis de `P_now` · ABERTO
+### L04 — Papéis de `P_now` ·`DECIDIDO (equipe)`
+
 - **Trecho.** Alg. 1 l. 3–4: "Generate a uniform random number Pnow … if Pnow ≤ ε then …".
   O mesmo `P_now` é usado na l. 9. Na Eq. 2 / Eq. 7, o teste ε usa outra variável (`p`), e a lista
   de definições (p. 4) diz que `P_now` é "a uniform distribution-based random number" (sem condicionar).
@@ -167,7 +171,8 @@ Abaixo, `k = A · (1 − P_levy)/(1 − P_thr)`. Com os parâmetros do artigo (A
   O nosso padrão (b) é equivalente. A leitura literal do Alg. 1 (sem reescalar) não é o que o
   código faz.
 
-### L05 — `P_threshold = 0` liga ou desliga o Lévy? · ABERTO
+### L05 — `P_threshold = 0` liga ou desliga o Lévy? ·`DECIDIDO (equipe)`
+
 - **Trecho.** p. 6: "Levy flight will be switched off if Levy flight threshold value is set to 0
   or altering ratio is set to 0." Configuração escolhida (p. 6): ε = 0,9; P_thr = 0; A = 0,4.
   Domínio declarado (p. 4): `0 < P_threshold < 1` (exclui o 0).
@@ -183,14 +188,16 @@ Abaixo, `k = A · (1 − P_levy)/(1 − P_thr)`. Com os parâmetros do artigo (A
   ligado. O valor padrão do limiar no código é **1** (Lévy desligado, `acotsp.c:77`), o que sugere
   que a frase da p. 6 trocou 1 por 0.
 
-### L06 — `A = 0` "desliga" o Lévy, mas a fórmula dá `P_new = 1` · ABERTO
+### L06 — `A = 0` "desliga" o Lévy, mas a fórmula dá `P_new = 1` ·`DECIDIDO (equipe)`
+
 - **Trecho.** Mesma frase da p. 6. Pela Eq. 4, A = 0 faz `S_new → ∞`; pela Eq. 6, `P_new = 1`
   (escolhe sempre o **último** candidato da lista), não `P_new = P_now`.
 - **Escolha provisória.** No código, "Lévy off" é uma flag que faz `P_new = P_now`. Não
   desligamos pondo A = 0. `ADAPTAÇÃO` (de implementação; não muda nenhuma configuração do protocolo).
 - **Impacto.** Nenhum nos números; evita um Max-Min errado.
 
-### L24 — Sentido do efeito de A: o texto e as fórmulas se contradizem · ABERTO
+### L24 — Sentido do efeito de A: o texto e as fórmulas se contradizem ·`DECIDIDO (equipe)`
+
 - **Trecho.** p. 6: "The larger Levy flight altering ratio is, the more exploration is."
 - **Análise.** A está no denominador do passo: `S_new = (1/A) · (1 − P_thr)/(1 − P_levy)` (Eq. 4).
   Pela Eq. 5, `1 − P_new = (1 − P_now)/S_new`. Então **A maior ⇒ passo menor ⇒ `P_new` mais perto
@@ -215,7 +222,8 @@ Abaixo, `k = A · (1 − P_levy)/(1 − P_thr)`. Com os parâmetros do artigo (A
   Eq. 4–6 impressas têm o A invertido. Com a semântica do código, a última frase acima deixa de
   valer.
 
-### L07 — Como "selecionar usando `P_new`" · ABERTO
+### L07 — Como "selecionar usando `P_new`" ·`DECIDIDO (equipe)`
+
 - **Trecho.** Alg. 1 l. 1 (ordenar a lista por probabilidade) e l. 13 ("selected using Pnew").
 - **Interpretação.** Inversa da distribuição acumulada: ordenar candidatos por probabilidade
   decrescente, acumular, escolher o primeiro cuja soma acumulada ≥ `P_new`. Como `P_new ≥ P_now`,
@@ -224,7 +232,8 @@ Abaixo, `k = A · (1 − P_levy)/(1 − P_thr)`. Com os parâmetros do artigo (A
 - **Impacto.** Baixo. Sem a ordenação o Lévy não teria efeito direcional, então a leitura é
   praticamente forçada.
 
-### L08 — O que é a "candidate list" · ABERTO
+### L08 — O que é a "candidate list" ·`DECIDIDO (equipe)`
+
 - **Trecho.** Alg. 1 l. 1–2; Fig. 2 ("selection probabilities computed for 5 nodes in the
   candidate list of a TSP instance with 100 nodes"); p. 6 cita "nearest neighbor" entre os
   procedimentos de melhoria.
@@ -244,7 +253,8 @@ Para todos os itens deste bloco, o artigo diz apenas: "We refer the interesting 
 max–min ACO paper [42] for details" e que o código foi feito sobre o ACOTSP. As opções abaixo
 vêm dessas duas fontes **de memória**; precisam ser conferidas (ver bloco E).
 
-### L09 — τmax e τmin · ABERTO
+### L09 — τmax e τmin ·`DECIDIDO (equipe)`
+
 - **Opções.** (a) [42]: `τmax = 1/(ρ·L_best)`, `τmin = τmax·(1 − p_best^(1/n)) / ((avg − 1)·p_best^(1/n))`,
   `p_best = 0,05`, `avg ≈ n/2`; (b) ACOTSP com busca local: `τmin = τmax/(2n)`.
 - **Escolha provisória.** (b), pois o artigo roda com 3-opt sobre o ACOTSP. `ADAPTAÇÃO`.
@@ -252,13 +262,15 @@ vêm dessas duas fontes **de memória**; precisam ser conferidas (ver bloco E).
 - **Código dos autores:** confirma (b), `trail_min = trail_max / (2n)` com busca local
   (`acotsp.c:183, 276–277`).
 
-### L10 — Feromônio inicial · ABERTO
+### L10 — Feromônio inicial ·`DECIDIDO (equipe)`
+
 - **Opções.** `τ0 = 1/(ρ·L_nn)`, com `L_nn` = tour do vizinho mais próximo (MMAS/ACOTSP); ou `τ0 = τmax` estimado.
 - **Escolha provisória.** `τ0 = 1/(ρ·L_nn)`. Pode ser o "nearest neighbor" citado na p. 6. `ADAPTAÇÃO`.
 - **Código dos autores:** `τ0 = 1/(ρ·L_nn)`, mas o tour NN passa por **2-opt** antes de medir
   (`ants.c:1022–1024`). O nosso não aplica busca local. Ver L27.
 
-### L11 — Quem deposita feromônio e quanto · ABERTO
+### L11 — Quem deposita feromônio e quanto ·`DECIDIDO (equipe)`
+
 - **Opções.** (a) só a melhor da iteração; (b) só a melhor até agora; (c) cronograma alternando as
   duas (usado no MMAS com busca local, [42]/ACOTSP). Quantidade: `1/L`.
 - **Escolha provisória.** (c), cronograma do ACOTSP (a confirmar). `ADAPTAÇÃO`.
@@ -266,7 +278,8 @@ vêm dessas duas fontes **de memória**; precisam ser conferidas (ver bloco E).
 - **Código dos autores:** confirma o cronograma (c) (`acotsp.c:416–443`), mas a quantidade
   depositada é **2/L**, não 1/L (`ants.c:314`). Ver L26.
 
-### L12 — Critério de reinício do feromônio · ABERTO
+### L12 — Critério de reinício do feromônio ·`DECIDIDO (equipe)`
+
 - **Trecho.** p. 5: reinicia "all pheromones to their max value when it finds the pheromones are
   concentrated on few edges". Não há limiar nem período.
 - **Opções.** Fator de ramificação λ (λ = 0,05) próximo do mínimo **e** N iterações sem melhorar a
@@ -276,7 +289,8 @@ vêm dessas duas fontes **de memória**; precisam ser conferidas (ver bloco E).
 - **Código dos autores:** confirma. A cada 100 iterações, λ = 0,05, `branch_fac = 1,00001` e mais
   de 250 iterações sem melhorar a melhor-desde-o-reinício ⇒ `τ = τmax` (`acotsp.c:304–318`).
 
-### L13 — 3-opt: variante e em quem aplicar · ABERTO
+### L13 — 3-opt: variante e em quem aplicar ·`DECIDIDO (equipe)`
+
 - **Trecho.** p. 5–6: "3-opt local search"; p. 7: "3-Opt … were enabled". Nada mais.
 - **Decisões abertas.** Aplicar em todas as formigas ou só na melhor? Primeira ou melhor melhoria?
   Lista de vizinhos para a busca (tamanho)? Don't-look bits?
@@ -288,7 +302,8 @@ vêm dessas duas fontes **de memória**; precisam ser conferidas (ver bloco E).
   bits ligados (`acotsp.c:200–235`; padrões em `InOut.c:474–478`). A busca segue a mesma ideia da
   nossa, mas a implementação é outra (a nossa não é cópia).
 
-### L14 — "nearest neighbor" (p. 6) · ABERTO
+### L14 — "nearest neighbor" (p. 6) ·`DECIDIDO (equipe)`
+
 - **Trecho.** "employ other improvement procedures including nearest neighbor and the 3-opt local search".
 - **Leitura.** Pode ser lista de vizinhos (L08/L13) ou tour NN para τ0 (L10). Usaremos as duas.
 
@@ -296,7 +311,8 @@ vêm dessas duas fontes **de memória**; precisam ser conferidas (ver bloco E).
 
 ## C. Protocolo e métricas
 
-### L15 — Definição de "iteração" · ABERTO
+### L15 — Definição de "iteração" ·`DECIDIDO (equipe)`
+
 - **Trecho.** p. 6: as iterações registradas "includes the iterations of 3-Opt local search which
   are the major iterations in max–min ACO and greedy–Levy ACO".
 - **Opções.** (a) um ciclo da colônia (50 formigas constroem + 3-opt + atualização) = contador
@@ -325,6 +341,7 @@ vêm dessas duas fontes **de memória**; precisam ser conferidas (ver bloco E).
   repositório) e diferenças de implementação (3-opt, L26, L27).
 - **Diagnóstico (2026-11-28).** Três rodadas, todas com 20 trials, parada no ótimo ou em 2500
   iterações, mesmos parâmetros do artigo:
+
   1. nosso protocolo com 3-opt (`results/<inst>/`), depois de alinhar L26, L27 e L28;
   2. as mesmas configs com 2-opt (`results/diag_l15/`);
   3. o **código dos autores** compilado do commit citado, com 3-opt, 2-opt e sem busca local
@@ -333,16 +350,16 @@ vêm dessas duas fontes **de memória**; precisam ser conferidas (ver bloco E).
   Mediana das iterações até o ótimo (entre parênteses, quantos dos 20 trials chegaram ao ótimo
   até 2500 iterações, quando não foram todos):
 
-  | Instância | Config | Nosso, 3-opt | Autores, 3-opt | Nosso, 2-opt | Autores, 2-opt | Autores, sem busca local | Tab. 4 (mediana) |
-  |---|---|---|---|---|---|---|---|
-  | eil51 | mmas | 1 | 1 | 44,5 | 31 | (7/20) | — |
-  | eil51 | greedy_levy | 1 | 1 | 307,5 | 15 | (0/20) | 139 |
-  | eil101 | mmas | 15,5 | 15,5 | 93,5 | 61 | (2/20) | — |
-  | eil101 | greedy_levy | 4 | 4 | 46,5 | 129 | (0/20) | 914 |
-  | ch150 | mmas | 14,5 | 15 | 69 | 59,5 | (0/20) | — |
-  | ch150 | greedy_levy | 3 | 2,5 | 1375,5 (13/20) | 398,5 | (0/20) | 823,5 |
-
+  | Instância | Config      | Nosso, 3-opt | Autores, 3-opt | Nosso, 2-opt   | Autores, 2-opt | Autores, sem busca local | Tab. 4 (mediana) |
+  | ---------- | ----------- | ------------ | -------------- | -------------- | -------------- | ------------------------ | ---------------- |
+  | eil51      | mmas        | 1            | 1              | 44,5           | 31             | (7/20)                   | —               |
+  | eil51      | greedy_levy | 1            | 1              | 307,5          | 15             | (0/20)                   | 139              |
+  | eil101     | mmas        | 15,5         | 15,5           | 93,5           | 61             | (2/20)                   | —               |
+  | eil101     | greedy_levy | 4            | 4              | 46,5           | 129            | (0/20)                   | 914              |
+  | ch150      | mmas        | 14,5         | 15             | 69             | 59,5           | (0/20)                   | —               |
+  | ch150      | greedy_levy | 3            | 2,5            | 1375,5 (13/20) | 398,5          | (0/20)                   | 823,5            |
 - **Conclusões.**
+
   - Com 3-opt, o nosso código e o dos autores dão a mesma distribuição de iterações (Mann-Whitney
     bilateral, 20 × 20: p entre 0,55 e 0,91 em cinco dos seis pares; p = 0,044 em eil51/mmas, onde
     as duas medianas são 1). A replicação do código está correta.
@@ -369,6 +386,7 @@ vêm dessas duas fontes **de memória**; precisam ser conferidas (ver bloco E).
   Lévy piora o resultado; quem piora em ch150 é o ε-greedy, com ou sem Lévy.)
 
 ### L16 — A Tab. 4 não tem teto de 1000 iterações · DECIDIDO (equipe) — ADAPTAÇÃO
+
 - **Trecho.** Título da Tab. 4: "Iterations … to achieve the best-known solution"; rodapé: "bold
   … within 1000 iterations". Mas há valores > 1000 (ch150: 2079; eil101: 1531).
 - **Verificação feita (trial a trial).** Os trials da Tab. 4 com valor ≤ 1000 são exatamente os
@@ -391,7 +409,8 @@ vêm dessas duas fontes **de memória**; precisam ser conferidas (ver bloco E).
   `scripts/run_experiment.py`; a melhor solução na iteração `--iters` é sempre gravada
   (`best_at_limit`).
 
-### L17 — Não há Max-Min publicado para eil51 e eil101 · ABERTO
+### L17 — Não há Max-Min publicado para eil51 e eil101 ·`DECIDIDO (equipe)`
+
 - **Trecho.** As Tab. 4–6 (20 trials, 1000 iterações) trazem só greedy–Lévy, PACO-3Opt e
   PSO-ACO-3Opt. Max-Min só aparece na Tab. 2 (12 instâncias, das quais só **ch150** está no
   nosso recorte), com 100 trials, teto de 86.400 s e métrica "iterações até o ótimo".
@@ -401,32 +420,38 @@ vêm dessas duas fontes **de memória**; precisam ser conferidas (ver bloco E).
   artigo, sem implementar esses algoritmos (a professora disse que não é preciso implementar todos).
 - **Impacto.** Define o desenho da tabela final; precisa aparecer no notebook como limitação.
 
-### L18 — "Iteration variance" (Tab. 2–3) parece ser desvio-padrão · ABERTO
+### L18 — "Iteration variance" (Tab. 2–3) parece ser desvio-padrão ·`DECIDIDO (equipe)`
+
 - **Verificação.** Desvio-padrão das 20 iterações de ch150 na Tab. 4 ≈ 438 (populacional) ou 449
   (amostral); variância ≈ 191.700. A Tab. 2 dá "variance" 522,85 para greedy–Lévy em ch150 (outra
   rodada, 100 trials). A ordem de grandeza é de desvio-padrão.
 - **Escolha provisória.** Comparar nosso desvio-padrão amostral com essa coluna, declarando a
   suposição. `ADAPTAÇÃO`.
 
-### L19 — Error% sem o fator 100 · ABERTO
+### L19 — Error% sem o fator 100 · `DECIDIDO (equipe)`ABER
+
 - **Trecho.** Tab. 6: "Error% = (AverageSolution − BestKnownSolution)/BestKnownSolution".
 - **Verificação.** ch150: (6532,6 − 6528)/6528 = 0,000705 → a tabela mostra 0,07. Logo está em %.
 - **Escolha.** Reportar `100 · (média − ótimo)/ótimo`. Não é adaptação, só a unidade correta.
 
 ### L20 — Três médias diferentes do mesmo greedy–Lévy em ch150 · observação
+
 - Tab. 2: 731,33; Tab. 3: 664,38; Tab. 4: 894,65 iterações. Rodadas diferentes (100, 100 e 20 trials).
 - **Uso.** É a variação entre rodadas dos próprios autores. Serve de régua para dizer quando nosso
   resultado está "próximo" do publicado.
 
 ### L21 — Sementes e gerador aleatório não informados · ADAPTAÇÃO
+
 - Semente fixa por (instância, trial), derivada de uma semente base com `numpy.random.SeedSequence`.
   O mesmo trial usa a mesma semente nas duas configurações (números aleatórios comuns).
 
 ### L22 — Linguagem e ambiente · ADAPTAÇÃO
+
 - Artigo: C, Windows 10, 8 núcleos a 2,7 GHz, 32 GB. Nós: Python + NumPy (Numba se medir ganho),
   notebook pessoal, até 4 processos. Iterações são comparáveis; tempo de relógio não.
 
 ### L23 — Recorte de instâncias × orientação da professora · observação
+
 - A professora sugeriu "a menor, uma do meio e a maior". No conjunto das Tab. 4–6, a maior é
   **kroA200** (200 cidades), não ch150. O recorte eil51 / eil101 / ch150 também atende à outra
   sugestão dela (uma em que o método melhora muito e outra em que melhora pouco): na Tab. 6, ch150
@@ -477,26 +502,26 @@ de `ADAPTAÇÃO` para `FONTE CITADA (…)`, com o link e a linha de código.
 
 ## G. Onde cada escolha provisória está no código
 
-| ID | Implementação |
-|----|---------------|
-| L01, L02, L05 | `src/levy.py::levy_adjust`: D1 (a) e D2 (`>`). Corpo escrito pela IA a pedido da equipe (2026-11-28); testes em `tests/test_levy.py` |
-| L05 (D3) | `greedy_only` está em `DEFAULT_CONFIGS` de `scripts/run_experiment.py` |
-| L04 | `Config.reuse_pnow` (padrão `False` = sorteio novo), `src/aco.py::_select_next` |
-| L06 | `Config.levy` (flag); com `False`, `P_new = P_now` (`_levy_off`) |
-| L07 | `_select_next`: ordenação por inserção estável (empate → vizinho mais próximo) + inversa da CDF |
-| L08 | `Config.nn_ants = 20`; fallback = melhor não visitado por τ^α·η^β (`_construct`) |
-| L09 | `τmax = 1/(ρ·L_best)`, `τmin = τmax/(2n)`, recalculados quando a melhor melhora (`run_trial`). τmax só serve para o valor inicial e o reinício; não há corte superior (L28) |
-| L28 | `np.maximum(tau, trail_min)` em `run_trial`, no lugar de `np.clip(tau, trail_min, trail_max)` |
-| L10 | `τ0 = τmax = 1/(ρ·L_nn)`, tour NN a partir de cidade sorteada **+ 2-opt** (`local_search(..., use_3opt=False)`), como no código dos autores (L27) |
-| L11 | `_u_gb`: melhor da iteração, e a cada `u_gb` iterações a melhor-desde-o-reinício (25→5→3→2→1); com `u_gb = 1` e > 50 iterações sem melhorar, a melhor até agora; quantidade depositada 2/L, como no código dos autores (L26) |
-| L12 | a cada 100 iterações, fator λ (λ = 0,05) < 1,00001 **e** > 250 iterações sem melhorar a melhor-desde-o-reinício → `τ = τmax` |
-| L13 | `src/localsearch.py`: 3-opt **próprio** (não é cópia do `three_opt_first` do ACOTSP): 7 reconexões, ganho exato, cortes podados pela lista de 20 vizinhos com critério de ganho parcial positivo, primeira melhoria, don't-look bits, todas as formigas. `ADAPTAÇÃO` |
-| L15 | 1 iteração = 1 ciclo da colônia; CSV grava também `tours_built` e `ls_moves` acumulados. Diagnóstico: configs `*_2opt` em `CONFIGS` (resultados em `results/diag_l15/`) e `scripts/diag_l15_autores.sh` (código dos autores, saída em `results/diag_l15/autores/`) |
-| L16 | `--iters` (parada) e `--extend-to-bks` (continuar até o ótimo) em `scripts/run_experiment.py` |
-| L19 | `erro_pct()` em `replicacao_greedy_levy_aco.ipynb` (seção 10.1): `100·(média − ótimo)/ótimo` |
-| L21 | `trial_seed()` em `scripts/run_experiment.py`: `SeedSequence([20210331, crc32(instância), trial])` |
-| η | `η = 1/d` (Eq. 1); o código recusa instâncias com distância zero entre cidades distintas |
-| Max-Min | `CONFIGS["mmas"]`: ε = 0, Lévy off. Passa pela mesma ordenação do Alg. 1 (não muda a distribuição da roleta, só qual cidade sai para um mesmo número sorteado) |
+| ID            | Implementação                                                                                                                                                                                                                                                                          |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| L01, L02, L05 | `src/levy.py::levy_adjust`: D1 (a) e D2 (`>`). Corpo escrito pela IA a pedido da equipe (2026-11-28); testes em `tests/test_levy.py`                                                                                                                                               |
+| L05 (D3)      | `greedy_only` está em `DEFAULT_CONFIGS` de `scripts/run_experiment.py`                                                                                                                                                                                                            |
+| L04           | `Config.reuse_pnow` (padrão `False` = sorteio novo), `src/aco.py::_select_next`                                                                                                                                                                                                   |
+| L06           | `Config.levy` (flag); com `False`, `P_new = P_now` (`_levy_off`)                                                                                                                                                                                                                 |
+| L07           | `_select_next`: ordenação por inserção estável (empate → vizinho mais próximo) + inversa da CDF                                                                                                                                                                                 |
+| L08           | `Config.nn_ants = 20`; fallback = melhor não visitado por τ^α·η^β (`_construct`)                                                                                                                                                                                               |
+| L09           | `τmax = 1/(ρ·L_best)`, `τmin = τmax/(2n)`, recalculados quando a melhor melhora (`run_trial`). τmax só serve para o valor inicial e o reinício; não há corte superior (L28)                                                                                              |
+| L28           | `np.maximum(tau, trail_min)` em `run_trial`, no lugar de `np.clip(tau, trail_min, trail_max)`                                                                                                                                                                                      |
+| L10           | `τ0 = τmax = 1/(ρ·L_nn)`, tour NN a partir de cidade sorteada **+ 2-opt** (`local_search(..., use_3opt=False)`), como no código dos autores (L27)                                                                                                                         |
+| L11           | `_u_gb`: melhor da iteração, e a cada `u_gb` iterações a melhor-desde-o-reinício (25→5→3→2→1); com `u_gb = 1` e > 50 iterações sem melhorar, a melhor até agora; quantidade depositada 2/L, como no código dos autores (L26)                                          |
+| L12           | a cada 100 iterações, fator λ (λ = 0,05) < 1,00001 **e** > 250 iterações sem melhorar a melhor-desde-o-reinício → `τ = τmax`                                                                                                                                           |
+| L13           | `src/localsearch.py`: 3-opt **próprio** (não é cópia do `three_opt_first` do ACOTSP): 7 reconexões, ganho exato, cortes podados pela lista de 20 vizinhos com critério de ganho parcial positivo, primeira melhoria, don't-look bits, todas as formigas. `ADAPTAÇÃO` |
+| L15           | 1 iteração = 1 ciclo da colônia; CSV grava também `tours_built` e `ls_moves` acumulados. Diagnóstico: configs `*_2opt` em `CONFIGS` (resultados em `results/diag_l15/`) e `scripts/diag_l15_autores.sh` (código dos autores, saída em `results/diag_l15/autores/`)  |
+| L16           | `--iters` (parada) e `--extend-to-bks` (continuar até o ótimo) em `scripts/run_experiment.py`                                                                                                                                                                                    |
+| L19           | `erro_pct()` em `replicacao_greedy_levy_aco.ipynb` (seção 10.1): `100·(média − ótimo)/ótimo`                                                                                                                                                                                |
+| L21           | `trial_seed()` em `scripts/run_experiment.py`: `SeedSequence([20210331, crc32(instância), trial])`                                                                                                                                                                                |
+| η            | `η = 1/d` (Eq. 1); o código recusa instâncias com distância zero entre cidades distintas                                                                                                                                                                                           |
+| Max-Min       | `CONFIGS["mmas"]`: ε = 0, Lévy off. Passa pela mesma ordenação do Alg. 1 (não muda a distribuição da roleta, só qual cidade sai para um mesmo número sorteado)                                                                                                                |
 
 ## H. Código dos autores (consultado em 2026-11-23)
 
@@ -511,6 +536,7 @@ exatas as tabelas foram geradas. O README também sugere outros valores (`-G 0.7
 diferentes dos usados no artigo (0,9 / 0 / 0,4).
 
 **Mecanismo (`ants.c`, `neighbour_choose_and_move_to_next`, ~l. 543–700), em resumo:**
+
 1. sorteia `rnd`; se `rnd < ε`, argmax na lista de vizinhos;
 2. senão, ordena os candidatos por probabilidade decrescente (só quando o Lévy está ativo);
 3. reescala `rnd = (rnd − ε)/(1 − ε)`;
@@ -518,17 +544,18 @@ diferentes dos usados no artigo (0,9 / 0 / 0,4).
    `rnd = 1 − (1/A) · (1 − rnd) · (1 − rndLevy) / (1 − limiar)`;
 5. roleta sobre a lista ordenada com `rnd · soma`; se `rnd < 0`, sai o 1º candidato.
 
-### L25 — No código o A divide; na Eq. 6 multiplica · ABERTO
+### L25 — No código o A divide; na Eq. 6 multiplica ·`DECIDIDO (equipe)`
+
 - **Trecho.** Eq. 6: `P_new = 1 − A · (1 − P_levy)/(1 − P_thr) · (1 − P_now)`. Código (`ants.c:656`):
   `1 − 1/dGreedyLevyRatio · …`. O "altering ratio" do artigo é o `dGreedyLevyRatio` do código: o
   nome e a posição no parâmetro `-G ε;limiar;razão` coincidem.
 - **Análise (simulação de 10⁶ passos de Lévy, A = 0,4, P_thr = 0, `P_now` uniforme).**
 
-  | Versão | `P_new` médio | vai para o 1º candidato | `P_new < P_now` | `P_new ≥ 0,9` |
-  |---|---|---|---|---|
-  | sem Lévy | 0,50 | — | — | 10% |
-  | Eq. 6 impressa (A multiplica) | 0,90 | 0% | 0% | 60% |
-  | código (A divide, sem limite) | 0,48 | 23% | 60% | 17% |
+  | Versão                        | `P_new` médio | vai para o 1º candidato | `P_new < P_now` | `P_new ≥ 0,9` |
+  | ------------------------------ | ---------------- | ------------------------ | ----------------- | ---------------- |
+  | sem Lévy                      | 0,50             | —                       | —                | 10%              |
+  | Eq. 6 impressa (A multiplica)  | 0,90             | 0%                       | 0%                | 60%              |
+  | código (A divide, sem limite) | 0,48             | 23%                      | 60%               | 17%              |
 
   Na Eq. 6 o Lévy só empurra para a cauda. No código, ele salta **para os dois extremos**, com a
   média próxima da roleta comum. São dois algoritmos diferentes. Isso também explica L24.
@@ -540,7 +567,8 @@ diferentes dos usados no artigo (0,9 / 0 / 0,4).
 - **Impacto.** Alto: muda o comportamento do greedy–Lévy. Decisão D1 em `docs/decisao_levy.md`.
 - **Decisão (2026-11-28, D1).** (a), o A divide. O corpo de `levy_adjust()` ainda será escrito pela equipe.
 
-### L26 — Depósito de feromônio 2/L no código · ABERTO
+### L26 — Depósito de feromônio 2/L no código · `DECIDIDO (equipe)`
+
 - **Trecho.** O artigo não define a quantidade depositada. ACOTSP original e o nosso: `1/L`. Código
   dos autores (`ants.c:314`): `2 / (L + dContribution·n·d_ij)`, com `dContribution = 0` por
   padrão ⇒ **2/L**. É resto de uma variante "contribution-based" e vale **também para o Max-Min deles**.
@@ -549,7 +577,8 @@ diferentes dos usados no artigo (0,9 / 0 / 0,4).
   pouco na comparação, mas é uma diferença real em relação ao que os autores rodaram.
 - **Decisão (2026-11-28, D4).** (b) 2/L, implementado em `src/aco.py::run_trial`. Falta a conferência da equipe.
 
-### L27 — τ0 a partir de tour NN + 2-opt no código · ABERTO
+### L27 — τ0 a partir de tour NN + 2-opt no código ·`DECIDIDO (equipe)`
+
 - **Trecho.** `nn_tour()` aplica 2-opt ao tour vizinho-mais-próximo quando há busca local
   (`ants.c:1022–1024`). O nosso mede o tour NN sem busca local (L10).
 - **Opções.** (a) manter; (b) aplicar 2-opt ao tour NN (já temos `local_search(..., use_3opt=False)`).
@@ -557,7 +586,8 @@ diferentes dos usados no artigo (0,9 / 0 / 0,4).
   solução melhor.
 - **Decisão (2026-11-28, D4).** (b) 2-opt no tour NN, implementado em `src/aco.py::run_trial`. Falta a conferência da equipe.
 
-### L28 — Com busca local, o código dos autores não aplica τmax · ABERTO
+### L28 — Com busca local, o código dos autores não aplica τmax ·`DECIDIDO (equipe)`
+
 - **Trecho.** O artigo não fala de limites do feromônio além de citar o MMAS. No código dos autores,
   com busca local, a evaporação só atinge os arcos das listas de vizinhos e só corta por baixo
   (`ants.c:714–737`, `mmas_evaporation_nn_list`). `check_pheromone_trail_limits` só roda sem busca
@@ -574,6 +604,7 @@ diferentes dos usados no artigo (0,9 / 0 / 0,4).
 - **Impacto.** Médio na convergência; igual nas três configurações.
 
 ### Confirmações (o código bate com o que já está implementado)
+
 L01 (forma da Eq. 6), L03 (altera o número sorteado), L04 (equivalente a sorteio novo), L05 (limiar
 0 ⇒ sempre ligado), L08 (lista de 20 vizinhos + fallback), L09 (τmin = τmax/2n), L11 (cronograma
 u_gb), L12 (reinício), L13 (3-opt em todas as formigas, nn_ls = 20, DLB), L15 (iteração = ciclo da
@@ -585,19 +616,20 @@ corretos.
 Feita no clone local do repositório dos autores, no commit `5c5eb41` (o mesmo citado acima). Não
 substitui a conferência da equipe: a coluna "Conferido por" do painel continua em branco.
 
-| Item | Linhas | Resultado |
-|---|---|---|
-| L03, L04, L07 | `ants.c:543–700` | Bate. Reescala `(rnd − ε)/(1 − ε)`, fórmula com `1/dGreedyLevyRatio` (l. 656), ordenação estável (bolha com `<`), roleta sobre a lista ordenada |
-| L08 | `ants.c:578–590, 624–627, 434–460` | Bate. 20 vizinhos; se todos visitados, a melhor cidade não visitada por τ·η |
-| L09 | `acotsp.c:181–184, 275–283` | Bate. τmax = 1/(ρ·L), τmin = τmax/(2n), recalculados quando a melhor melhora |
-| L11 | `acotsp.c:400–444` | Bate, inclusive `u_gb == 1` e mais de 50 iterações sem melhorar ⇒ melhor até agora |
-| L12 | `acotsp.c:304–318`, `acotsp.c:162`, `InOut.c:488` | Bate. A cada 100 iterações, λ = 0,05, fator < 1,00001 e mais de 250 iterações sem melhorar ⇒ τ = τmax |
-| L13 | `acotsp.c:200–235`, `InOut.c:444`, `ls.c:67` | Bate a estrutura: 3-opt em todas as formigas, nn_ls = 20, don't-look bits, cidades em ordem aleatória (`ls.c:553`; o nosso em `src/localsearch.py:173`). O código do 3-opt é nosso (continua `LIMITAÇÃO`) |
-| L26 | `ants.c:314` | Bate. 2/L |
-| L27 | `ants.c:1022–1024` | Bate. 2-opt no tour NN quando há busca local |
-| L28 | `ants.c:714–737`, `acotsp.c:540–544` | Divergência nova; ver L28 |
+| Item          | Linhas                                                   | Resultado                                                                                                                                                                                                            |
+| ------------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| L03, L04, L07 | `ants.c:543–700`                                      | Bate. Reescala `(rnd − ε)/(1 − ε)`, fórmula com `1/dGreedyLevyRatio` (l. 656), ordenação estável (bolha com `<`), roleta sobre a lista ordenada                                                        |
+| L08           | `ants.c:578–590, 624–627, 434–460`                  | Bate. 20 vizinhos; se todos visitados, a melhor cidade não visitada por τ·η                                                                                                                                      |
+| L09           | `acotsp.c:181–184, 275–283`                          | Bate. τmax = 1/(ρ·L), τmin = τmax/(2n), recalculados quando a melhor melhora                                                                                                                                    |
+| L11           | `acotsp.c:400–444`                                    | Bate, inclusive `u_gb == 1` e mais de 50 iterações sem melhorar ⇒ melhor até agora                                                                                                                             |
+| L12           | `acotsp.c:304–318`, `acotsp.c:162`, `InOut.c:488` | Bate. A cada 100 iterações, λ = 0,05, fator < 1,00001 e mais de 250 iterações sem melhorar ⇒ τ = τmax                                                                                                        |
+| L13           | `acotsp.c:200–235`, `InOut.c:444`, `ls.c:67`      | Bate a estrutura: 3-opt em todas as formigas, nn_ls = 20, don't-look bits, cidades em ordem aleatória (`ls.c:553`; o nosso em `src/localsearch.py:173`). O código do 3-opt é nosso (continua `LIMITAÇÃO`) |
+| L26           | `ants.c:314`                                           | Bate. 2/L                                                                                                                                                                                                            |
+| L27           | `ants.c:1022–1024`                                    | Bate. 2-opt no tour NN quando há busca local                                                                                                                                                                        |
+| L28           | `ants.c:714–737`, `acotsp.c:540–544`               | Divergência nova; ver L28                                                                                                                                                                                           |
 
 Diferenças que ficam só declaradas, porque têm probabilidade zero ou quase zero:
+
 - teste ε com `rnd < ε` no código e `p ≤ ε` no nosso;
 - roleta com `partial_sum > rnd` no código e `acc ≥ alvo` no nosso;
 - se o arredondamento esgota a lista, o código escolhe o argmax e o nosso o último candidato;
